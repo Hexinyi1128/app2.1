@@ -332,6 +332,17 @@ input.text::placeholder{color:var(--mist)}
 .menu-row .val{font-size:11px;color:var(--muted)}
 .lang-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(113,201,206,.14);color:var(--deep);font-size:10px;font-weight:800;letter-spacing:.06em}
 .lang-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--deep)}
+html[lang="en"] body{font-size:13px}
+html[lang="en"] h1,html[lang="en"] h2{line-height:1.25;letter-spacing:-.2px}
+html[lang="en"] .hdr-title{font-size:25px}
+html[lang="en"] .card,html[lang="en"] .smallnote{line-height:1.65}
+html[lang="en"] .menu-row .lbl,html[lang="en"] .sheet-item strong,html[lang="en"] .sheet-item small,html[lang="en"] .rv-preview p,html[lang="en"] .review-text{overflow-wrap:anywhere}
+html[lang="en"] .pill{white-space:normal}
+html[lang="en"] .btn span{white-space:normal}
+html[lang="en"] .tab-label{font-size:8px}
+html[lang="en"] .login-tab{font-size:11px}
+html[lang="en"] .island-art .nm{font-size:9px;padding:4px 8px}
+html[lang="en"] .card-en{letter-spacing:.1em}
 .hidden{display:none!important}
 .smallnote{font-size:10px;color:var(--muted);line-height:1.7}
 .stars{color:#E7A33C;letter-spacing:1px;white-space:nowrap;line-height:1}
@@ -767,14 +778,227 @@ const EN_DICT={
   '核销成功':'Checked in','支付成功':'Payment successful','已确认':'Confirmed','有预约将在 6 小时内到店，记得准时登岛':'A booking is due within 6 hours. See you on the island.','最多选 3 个，先取消一个再换':'Pick up to 3. Deselect one first.','先去体验「':'Try "','」，回来点亮这块碎片':'", then come back to light it up','点击去反馈':'Give feedback','你有一条未完成的反馈':'You have unfinished feedback','待完成反馈':'Pending feedback','有预约将在':'Booking in ','小时内到店':'hours','点击去预约':'Book now',
   '不需要社交压力':'No social pressure','不用想清楚为什么':'No need to overthink','不用急着做得好':'No rush to be good','不用一次想清楚':'No need to decide now','不站在镜头前':'Not in front of the camera','不着急给人生下结论':'No rush to label your life','下一座岛，随时可以跳 · 不着急给人生下结论':'Another island is always within reach. No rush to label your life.'
 }
+Object.assign(EN_DICT,{
+  '林漫':'Lin Man','上海 · 静安 · 3km 内':'Shanghai · Jing’an · Within 3km',
+  '初步接触':'First Contact','职业观察与交流':'Observe and talk','先看看这座岛长什么样':'See what the island is like',
+  '轻度体验':'Light Experience','完成一项真实任务':'Complete a real task','多数人选这档':'Most popular',
+  '深度体验':'Deep Experience','参与完整辅助流程':'Join the full workflow','适合想再靠近一点的人':'For a closer look',
+  '跟着摄影师走一条街，完成一次真实的人像拍摄。':'Walk a street with a photographer and finish a real portrait shoot.',
+  '从磨豆到出杯，站进吧台经历一个真实的早高峰。':'From grinding to serving, experience a real morning rush behind the bar.',
+  '拿到一份真实需求，和设计师一起把想法排成版面。':'Take a real brief and turn ideas into a layout with a designer.',
+  '为一束花做配色和造型，做完可以带回家。':'Style and color a bouquet, then take it home.',
+  '从称量到出炉，跟着烘焙师完成一条完整生产线。':'From weighing to baking, follow a baker through the whole line.',
+  '跟着化妆师完成一次日常妆容，认识色彩、工具与光线。':'Create an everyday look with a makeup artist and learn color, tools, and light.',
+  '不站在镜头前，也能决定一个画面怎么被看见。':'You can shape how a frame is seen without standing in front of the camera.',
+  '给宠物做一次基础护理，学习怎么和它们耐心相处。':'Give a pet basic care and learn how to be patient with them.',
+  '拍摄过程':'Shooting process','独自判断':'Solo decisions','后期配合':'Post-production support','耐心陪伴':'Patient companionship',
+  '认识今天的岛':'Meet today’s island','导师带你了解这份职业的一天与现场节奏':'A mentor walks you through a day in this role and its pace',
+  '旁观一次真实工作':'Watch real work','完整看一遍导师怎么处理真实任务':'Watch a mentor handle a real task from start to finish',
+  '轮到你上手':'Your turn','完成一项真实的小任务，做不出来也没关系':'Complete a small real task; it is fine if it does not work out',
+  '收尾与回看':'Wrap up and review','一起看看刚才的过程，留下一个观察':'Review the process together and keep one observation',
+  '5 分钟':'5 min','15 分钟':'15 min','30 分钟':'30 min','10 分钟':'10 min',
+  '很有趣':'Fun','有点难':'A bit hard','说不上来':'Hard to say','有意外':'Surprising',
+  '和顾客交流':'Talking with customers','动手制作':'Hands-on making','和顾客聊豆子':'Talk about beans with customers','手冲控水':'Pour-over control','拉花成型':'Latte art forming','闻香选豆':'Smell and choose beans','稳定出杯':'Steady serving',
+  '早高峰节奏':'Morning rush','重复出杯':'Repeat serving','主动招呼顾客':'Greeting customers proactively','水温粉量细节':'Water temperature and dose','长时间站立':'Standing for long',
+  '现场布光':'On-site lighting','引导模特':'Guiding the model','按下快门':'Pressing the shutter','看片选片':'Reviewing and selecting shots','场景布置':'Scene setup',
+  '镜头参数':'Lens settings','和陌生人沟通':'Talking with strangers','现场节奏':'On-site pace','反复重拍':'Retakes','后期信息量':'Heavy editing workload',
+  '拆解真实需求':'Break down a real brief','排版对齐':'Layout alignment','配色尝试':'Color trials','导出成品':'Exporting the final piece','听反馈改稿':'Revise with feedback',
+  '需求反复变化':'Changing requirements','细节对齐':'Detail alignment','独自判断':'Solo decisions','时间太紧':'Too little time','讲清想法':'Explaining ideas clearly',
+  '挑选花材':'Choosing flowers','搭建花篮':'Building a basket','调整层次':'Adjusting layers','带作品回家':'Taking work home','花材保鲜细节':'Flower freshness details','配色纠结':'Color indecision','重复修剪':'Repeat trimming','空间构图':'Spatial composition',
+  '精准称量':'Precise weighing','揉面搅拌':'Kneading and mixing','出炉瞬间':'The moment it comes out','装饰造型':'Decorating','分享试吃':'Sharing tastings','重复称量':'Repeat weighing','温度时间':'Temperature and timing','节奏紧凑':'Tight pace','起得太早':'Starting too early','失败重来':'Retry after failure',
+  '试色选色':'Testing and choosing shades','底妆打底':'Base makeup','眼线细节':'Eyeliner details','镜前沟通':'Mirror-side communication','完成妆容':'Finishing the look','手稳画眼线':'Steady eyeliner hand','长时间坐镜前':'Sitting at the mirror for long','节奏偏慢':'Slow pace','被看着画':'Being watched while working',
+  '现场布灯':'Placing lights on site','看光的变化':'Seeing how light changes','摆景构图':'Set composition','调色出片':'Grading the final image','团队配合':'Teamwork','设备太复杂':'Complex equipment','反复微调':'Repeated fine-tuning','等光等景':'Waiting for light and set','沟通到位':'Clear communication','搬设备费体力':'Moving gear is physical work',
+  '安抚毛孩子':'Calming furry friends','洗护过程':'Washing and care','修剪造型':'Trimming and styling','配色装饰':'Color and decoration','完成合影':'Finishing a group photo','宠物不配合':'Uncooperative pets','细节修剪':'Detail trimming','重复洗护':'Repeat washing','时间控制':'Time control','被抓挠风险':'Scratch risk',
+  '我喜欢和顾客交流的过程':'I enjoyed talking with customers','重复性动作让我有点疲惫':'Repetitive steps made me tired','亲手做出成品让我很踏实':'Making something by hand felt grounding','亲手做成品':'Hands-on making',
+  '排版比想象中更像解题，喜欢最后对齐的那一刻。':'Layout felt more like solving a puzzle. I loved the moment everything aligned.',
+  '把混乱整理成秩序的过程让我很踏实':'Turning chaos into order felt grounding','以前以为设计靠灵感，其实大部分时间在对齐和取舍。':'I used to think design was all inspiration, but most of it is alignment and trade-offs.',
+  '出杯节奏很治愈，但重复动作多到让我放空。':'The serving rhythm was soothing, but the repetition made me zone out.',
+  '手冲控水':'Pour-over water control','拉花成型':'Latte art taking shape','重复出杯':'Repeated serving','早高峰节奏':'Morning rush rhythm','出杯的节奏确实治愈，但重复到后面脑子就空了。':'The serving rhythm was soothing, but the repetition eventually emptied my mind.',
+  '配色的时候完全忘了时间，想再做一次。':'I lost track of time while matching colors and want to do it again.',
+  '配色':'Color matching','调整层次':'Adjusting layers','配色纠结':'Color indecision','重复修剪':'Repeated trimming','配色的时候完全忘了时间，原来颜色和颜色之间差一点就会变一个样子。':'I lost track of time matching colors. A tiny difference changes everything.',
+  '配色和工具都很有意思，真正上手时我更想慢一点。':'Colors and tools were fascinating, but I wanted a slower pace hands-on.',
+  '试色选色':'Trying and choosing shades','底妆打底':'Base makeup','手稳画眼线':'Steady eyeliner hand','镜前沟通':'Mirror-side communication','喜欢颜色带来的即时变化':'I liked the instant changes color brought','细节要求高让我有点紧张':'Detail-heavy work made me a little nervous',
+  '你在「与人交流」和「动手创造」里最放松；重复的、需要长时间独自精细处理的环节会让你消耗。下一座岛，可以仍然需要动手，但试着离镜头远一点。':'You are most relaxed in talking with people and hands-on making. Repetitive, long solo detail work drains you. For the next island, keep it hands-on but move a little farther from the camera.',
+  '和毛孩子耐心相处，护理的过程比想象中治愈。':'Being patient with furry friends made the care process more healing than expected.',
+  '你提到喜欢布置和动手，布景是安静但可见的那一部分。':'You mentioned liking setup and hands-on work. Set design is the quiet but visible part.',
+  '把想法整理成看得见的版面，节奏由你掌握。':'Turn ideas into a visible layout, with the pace in your hands.',
+  '既有动手的部分，也有可以交流的部分。':'It has both hands-on work and room for conversation.',
+  '从称量到出炉，每一步都有明确的反馈。':'From weighing to baking, every step gives clear feedback.',
+  '从色彩到妆面，每次调整都能立刻看见变化。':'From color to makeup, every adjustment shows a visible result.',
+  '如果你还想再试试镜头，这次由你决定怎么拍。':'If you want to try the camera again, this time you decide how to shoot.',
+  '近距离和人打交道，节奏快，重复也多。':'Close interaction with people, a fast pace, and plenty of repetition.'
+});
+Object.assign(EN_DICT,{
+  '雾屿咖啡 · 静安店':'Misty Isle Coffee · Jing’an','见山影像工作室':'Jianshan Photo Studio','半日花房':'Half-Day Flower Room','留白设计事务所':'Liubai Design Studio','一束光棚':'A Beam of Light Studio','麦浪烘焙工坊':'Mailang Baking Workshop','色阶化妆教室':'Color Scale Makeup Studio','毛茸茸宠物美容':'Fluffy Pet Grooming',
+  '8 年精品咖啡 · 手冲赛事评审':'8 years specialty coffee · Pour-over judge','上海市静安区愚园路 68 号 1 层':'68 Yuyuan Road, 1F, Jing’an, Shanghai','商业人像摄影师 · 6 年':'Commercial portrait photographer · 6 years','上海市静安区延长路 152 号 3 楼':'152 Yanchang Road, 3F, Jing’an, Shanghai','花艺主理人 · 色彩课程讲师':'Floral director · Color course instructor','上海市静安区武定路 327 号':'327 Wuding Road, Jing’an, Shanghai','资深视觉设计师 · 品牌主创':'Senior visual designer · Brand lead','上海市静安区陕西北路 458 号 2 楼':'458 North Shaanxi Road, 2F, Jing’an, Shanghai','影视灯光师 · 20+ 品牌短片':'Film lighting designer · 20+ brand films','上海市静安区共和新路 912 号 B 座':'912 Gonghe New Road, Block B, Jing’an, Shanghai','资深烘焙师 · 10 年门店经验':'Senior baker · 10 years in shops','上海市静安区哈密路 218 号 1 层':'218 Hami Road, 1F, Jing’an, Shanghai','彩妆讲师 · 时尚周合作化妆师':'Makeup instructor · Fashion week makeup artist','上海市静安区芷江西路 88 号 2 楼':'88 Zhijiang West Road, 2F, Jing’an, Shanghai','认证宠物美容师 · C 级':'Certified pet groomer · Level C','上海市静安区曲阜路 156 号':'156 Qufu Road, Jing’an, Shanghai',
+  '店里很安静，阿澄会先讲很多豆子的故事，再让我自己上手。':'The shop was quiet. A-Cheng told stories about the beans, then let me try myself.',
+  '节奏比想象中快，但每一步都有人带着，做出来那杯很有成就感。':'It was faster than expected, but someone guided every step. The cup felt rewarding.',
+  '第一次站吧台有点紧张，导师很耐心，整体体验很舒服。':'I was nervous behind the bar at first, but the mentor was patient and the experience felt easy.',
+  '影棚很专业，林一会先告诉我镜头在想什么，再让我按快门。':'The studio was professional. Lin Yi explained what the lens sees before I pressed the shutter.',
+  '本来以为只是拍照，结果学到很多观察和沟通的方法。':'I thought it was only about taking photos, but I learned a lot about observation and communication.',
+  '时间过得很快，如果能再多一点后期时间就更好了。':'Time flew by. A little more editing time would have been perfect.',
+  '小满特别会讲颜色，做出来的花束比想象中好看，还能带回家。':'Xiaoman explains color beautifully. The bouquet was lovelier than I imagined and I could take it home.',
+  '整个过程很放松，手忙脚乱的时候也有人帮忙接住。':'The whole process was relaxing, and someone helped when I fumbled.',
+  '店铺不大但很温暖，周末去的话建议早点预约。':'The shop is small but warm. Book early if you go on a weekend.',
+  '周予会拿着真实需求讲排版，第一次发现对齐和留白这么有意思。':'Zhou Yu explained layout with a real brief. I first discovered how interesting alignment and white space can be.',
+  '工作室氛围很好，做完的版面可以带走，很有参与感。':'The studio had a great atmosphere. I could take the finished layout home and felt truly involved.',
+  '节奏偏烧脑，但导师很耐心，适合想认真看看设计流程的人。':'It was mentally demanding, but the mentor was patient. Good for anyone curious about the design process.',
+  '原来一盏灯的位置能改变整个画面，陈桉讲得特别清楚。':'I never knew one light could change the whole frame. Chen An explained it very clearly.',
+  '不用站在镜头前也很过瘾，布景完成后特别有成就感。':'It is exciting even without being on camera. Finishing the set felt rewarding.',
+  '很安静的一次体验，适合喜欢空间和细节的人。':'A very quiet experience, great for people who love space and detail.',
+  '从称量到出炉全程自己来，第一次做出像样的贝果，捧在手里特别有成就感。':'I did everything from weighing to baking. My first decent bagel felt wonderful in my hands.',
+  '林麦把配比写在白板上，照着做就成功了，教室里的黄油香让人很放松。':'Lin Mai wrote the ratios on the board. Following them worked, and the buttery smell was calming.',
+  '挤花比想象中难，练了好几盘才有点样子，不过老师一直很耐心。':'Piping was harder than expected. It took several trays, but the teacher stayed patient.',
+  '色盘特别全，试色的时候比逛街还认真，老师会先示范半张脸再让我们练。':'The palette was huge. Testing shades was more serious than shopping. The teacher demonstrated half a face first.',
+  '从底妆讲到眼线，每一步都拿着屏幕给我们看，逻辑很清楚。':'From base makeup to eyeliner, each step was shown on screen. The logic was clear.',
+  '画眼线时手一直抖，老师握着我的手带了一次，终于找到发力点。':'My hand kept shaking with eyeliner. The teacher guided my hand once and I finally found the angle.',
+  '第一次给比熊剪圆头，手抖了好几次，老师一直握着我的手带，做完特别有成就感。':'My first round cut on a Bichon was shaky. The teacher held my hand throughout. Finishing felt rewarding.',
+  '小桔先教怎么安抚狗狗，再教拿剪刀，比技术本身更受用。':'Xiao Ju taught calming the dog before holding scissors. That was more useful than the technique itself.',
+  '店里工具摆得很整齐，消毒也很认真，结束的时候有点舍不得那只小狗。':'Tools were tidy and sanitation was careful. I hated to leave the little dog at the end.',
+  '第一次把想法完整做出来，导师没有催，慢慢跟着步骤走就完成了。':'I finished an idea end to end. The mentor did not rush me and the steps carried me through.',
+  '现场比想象中更有意思，原来一杯咖啡背后有这么多细节。':'The scene was more interesting than expected. A cup of coffee has so many details.',
+  '导师很会讲解，做错的时候也会耐心告诉我为什么，收获比预期多。':'The mentor explains well and patiently explains mistakes. I learned more than expected.',
+  '过程比结果更放松，做完还能带走自己的作品，很满足。':'The process was more relaxing than the result, and taking the work home felt satisfying.',
+  '节奏刚刚好，既有参与感也不会太累，下次想换个方向再试。':'The pace was just right: involved but not tiring. I want to try another direction next time.',
+  '环境和工具都很专业，能看见老师怎么处理真实需求，不只是拍照打卡。':'The setting and tools were professional. I watched real briefs being handled, not just photo ops.',
+  '本来有点紧张，结果大家都很友好，两个小时过得特别快。':'I was a bit nervous, but everyone was friendly and two hours flew by.',
+  '作品完成度和我想的不太一样，但确实看到了自己的问题，值。':'The result differed from what I imagined, but I saw my own issues. Worth it.',
+  '很适合一个人来，不需要社交压力，跟着做就好。':'Great for coming alone. No social pressure, just follow along.',
+  '导师会留出自己动手的时间，反馈具体到每一步，记下来了。':'The mentor left time for solo work and gave step-by-step feedback. I noted it all down.',
+  '空间很舒服，光线也好，拍出来的成片比我预想的自然。':'The space was comfortable and the light was good. The photos looked more natural than expected.',
+  '重复动作比我以为的多，但看到成品那一刻还是挺开心的。':'There was more repetition than I thought, but seeing the finished piece still made me happy.',
+  '导师耐心':'Patient mentor','真有收获':'Really useful','节奏舒服':'Comfortable pace','环境干净':'Clean space','作品可带走':'Take your work home','沟通顺畅':'Smooth communication','会再来':'Would come again','新手友好':'Beginner friendly',
+  '小岛同学':'Island Student','慢慢':'Manman','小船':'Xiaochuan','花花':'Huahua','橘子':'Orange','小鹿':'Xiaolu','咕噜':'Gulu','阿光':'Aguang','小北':'Xiaobei','小麦':'Xiaomai','阿甜':'Atian','小妆':'Xiaozhuang','七七':'Qiqi','毛球':'Maoqiu','阿宠':'Achong','团子':'Tuanzi','阿屿':'Ayu','林同学':'Student Lin','橙子汽水':'Orange Soda','周末登岛人':'Weekend Islander','阿澈':'Ache','南风':'Nanfeng','芮芮':'Ruiri','一只鹿':'One Deer','小岛民':'Islander','桃子':'Peach',
+  '花材比我想的多很多，小满先让我们摸过每一种花，再慢慢教怎么搭颜色。':'There were far more flowers than I expected. Xiaoman let us touch each one, then taught color slowly.',
+  '第一次做花篮，原来提手要这样固定。做完拎在手里真的很有成就感。':'My first basket. The handle had to be fixed this way. Holding it felt rewarding.',
+  '老师会帮着调整每一朵花的位置，同样一篮花，换个人做完全不一样。':'The teacher adjusted every flower. The same basket looks completely different in different hands.',
+  '现场的白花和绿植摆得很舒服，拍照也好看，两个小时过得很安静。':'White flowers and greenery were arranged beautifully. It was photogenic and calm for two hours.',
+  '我本来担心手笨，结果跟着步骤走就完成了，作品还能带回家。':'I worried I was clumsy, but the steps carried me through and I took the work home.',
+  '配色的时候纠结了很久，小满给的建议很实用，最后比预想中更耐看。':'I struggled with color, but Xiaoman’s advice was practical and the result grew on me.',
+  '不是单纯插花，还会讲花材的性格，听完再动手感觉完全不一样。':'It is not just arranging flowers. Learning each flower’s character changed how I worked.',
+  '桌面有点乱但很真实，剪刀、花泥、丝带都在手边，像真的在做一件事。':'The table was messy but real. Scissors, foam, and ribbon were all within reach.',
+  '和小伙伴一起做花很开心，每个人最后带走的篮子都有自己的样子。':'Making flowers with others was joyful. Every basket had its own look.',
+  '阿澄讲豆子的时候特别认真，第一次知道一杯咖啡里能有这么多讲究。':'A-Cheng was serious about beans. I first learned how much detail a cup of coffee holds.',
+  '拉花真的靠手感，练了好几次才有一点形状，但老师一直很耐心。':'Latte art relies on feel. It took several tries, but the teacher stayed patient.',
+  '从磨豆到萃取都自己来了一遍，回家后看咖啡机都觉得亲切。':'I did grinding and extraction myself. Even the coffee machine at home felt familiar after.',
+  '店里很安静，适合慢慢学。做完那杯喝起来比想象中更甜。':'The shop was quiet and good for slow learning. The cup tasted sweeter than expected.',
+  '教学屏上的图很清楚，老师还会停下来问我们有没有跟上。':'The teaching screen was clear and the teacher checked if we kept up.',
+  '手冲的水流比看起来难控制，不过失败几次之后终于稳住了。':'Pour-over flow is harder than it looks, but it steadied after a few failures.',
+  '机器很专业，看着老师操作就已经很值，自己上手更难但更有意思。':'The machines were professional. Watching was worthwhile; doing it was harder but more fun.',
+  '咖啡豆摆了一整排，闻香的时候真的很治愈，最后还买了两管带回去。':'Beans lined up in a row. Smelling them was healing and I bought two tubes to take home.',
+  '两个人一台机器，练手机会很多，不会一直站在旁边看。':'Two people per machine meant plenty of practice instead of just watching.',
+  '三相电压和粉量这些细节都讲到了，适合想认真入门的人。':'Voltage and dose were explained in detail. Good for serious beginners.',
+  '老师从底妆讲起，每一步都拿着屏幕给我们看，逻辑特别清楚。':'The teacher started with base makeup and showed every step on screen. Very clear.',
+  '三庭五眼以前只是听说过，这次真的拿着尺子在脸上比了一遍。':'I had only heard of facial proportions before. This time I measured them with a ruler.',
+  '教室里有好多镜子，练眼影的时候能马上看到自己哪里没晕开。':'There were many mirrors, so I could instantly see where eyeshadow was not blended.',
+  '妆品很全，尤其是色盘，试色的时候比逛街还认真。':'Products were complete, especially the palettes. Testing shades was more serious than shopping.',
+  '老师会先示范半张脸，另外半张留给我们自己练，节奏刚刚好。':'The teacher demonstrated half a face and left the other half for us. The pace was perfect.',
+  '画眼线的时候手一直抖，老师握着我的手带了一次，终于找到发力点。':'My hand shook during eyeliner. The teacher guided my hand once and I found the pressure point.',
+  '大家都很安静地练习，偶尔互相看一眼成品，氛围很舒服。':'Everyone practiced quietly and occasionally checked each other’s work. The mood was comfortable.',
+  '先把相机按键认了一遍，才发现之前很多功能都按错过。':'After learning the camera buttons, I realized I had pressed many functions wrong before.',
+  '老师讲光圈和快门的时候用了现场的例子，比看书好懂太多。':'The teacher used on-site examples for aperture and shutter, far easier than a book.',
+  '棚里的灯比想象中复杂，不过调完那一下画面真的变了。':'The studio lights were more complex than expected, but the frame changed once adjusted.',
+  '拍人像最难的是沟通，这次跟着老师学了几句引导的话，很实用。':'The hardest part of portraits is communication. I learned useful prompts from the teacher.',
+  '白墙、柔光箱、反光板都在现场，第一次知道自己站哪里很重要。':'White wall, softbox, and reflector were all there. I first learned where to stand matters.',
+  '后期那节课信息量很大，回去还得慢慢消化，但方向清楚了。':'The editing session was information-heavy. I need time to digest it, but the direction is clear.',
+  '同学之间互相当模特，拍完一起看片，比一个人闷头练有意思。':'We took turns modeling and reviewed shots together, more fun than practicing alone.',
+  '老师先让我们摸了摸狗狗的毛，再讲怎么拿剪刀，第一只比熊做完真的很有成就感。':'The teacher let us feel the dog’s coat before holding scissors. My first Bichon cut felt rewarding.',
+  '课堂上每个人一只狗，从洗澡到吹毛都自己来，节奏有点紧但特别投入。':'Each student had a dog and did washing and drying alone. The pace was tight but absorbing.',
+  '店里光线很好，美容台和工具都摆得很整齐，看着就安心。':'The shop had good light and tidy tables and tools, which felt reassuring.',
+  '狗狗比想象中配合，老师教怎么安抚它们，比技术本身更受用。':'The dogs were more cooperative than expected. Calming them was more useful than technique.',
+  '第一次给贵宾剪圆头，手抖了好几次，老师一直握着我的手带。':'My first round cut on a poodle was shaky. The teacher held my hand throughout.',
+  '墙上贴满了往期学员的作品照片，看完觉得自己也可以试试。':'The walls were covered with past student work. It made me feel I could try too.',
+  '教室外面还有猫区，做完护理顺便看了看别的毛孩子，很治愈。':'There was a cat area outside. Seeing other furry friends after the session was healing.',
+  '工具消毒做得很认真，连吹水机都是一台一用，细节让人放心。':'Tools were carefully sanitized, even one dryer per dog. The details felt safe.',
+  '两小时过得出乎意料地快，结束的时候有点舍不得那只小狗。':'Two hours passed surprisingly fast. I hated to leave the little dog.',
+  '老师会讲犬种和毛质，原来不同狗的护理方式差这么多。':'The teacher explained breeds and coat types. Different dogs need very different care.',
+  '从不敢碰到能独立完成基础造型，这次体验真的超出预期。':'From afraid to touch to finishing basic styling alone, this experience exceeded expectations.',
+  '棚里的灯比想象中多得多，陈桉拿测光表一个个讲，第一次知道光也有方向。':'There were far more lights than expected. Chen An explained each with a meter; I first learned light has direction.',
+  '柔光箱、反光板、顶灯全摆开的时候有点震撼，原来画面是这么搭出来的。':'Seeing softboxes, reflectors, and top lights set up was striking. That is how a frame is built.',
+  '不站在镜头前也很有参与感，移动一盏灯就能看到背景的影子完全变了。':'It felt involved even off camera. Moving one light completely changed the background shadow.',
+  '场地很专业，白色背景纸一拉就是另一个世界，拍摄体验特别干净。':'The space was professional. Pulling the white backdrop opened a new world, clean and crisp.',
+  '老师先关掉所有灯让我们看差别，再一盏盏打开，那个瞬间特别直观。':'The teacher turned off all lights, then switched them on one by one. The difference was obvious.',
+  '布景要考虑的东西比拍照多，地面、墙面、道具的位置都要算进去。':'Set design involves more than shooting. Floor, wall, and props all have to be considered.',
+  '灯架很高很重，搬的时候要小心，不过老师会帮着一起调。':'Light stands are tall and heavy. Move carefully, but the teacher helps adjust.',
+  '小光圈和柔光的效果差别很明显，这次真的看懂了之前照片里的光。':'The difference between hard and soft light was obvious. I finally understood light in old photos.',
+  '教室里有个小休息区，边上的样片给了很多灵感，时间过得很安静。':'There was a small rest area and sample shots gave me ideas. Time passed quietly.',
+  '结束后老师给我们看了布光前后对比，成就感直接拉满。':'At the end the teacher showed before-and-after lighting. The sense of achievement was full.',
+  '机房里所有人都开着同样的软件，跟着做一遍比自己看视频有效多了。':'Everyone used the same software. Following along worked far better than watching videos alone.',
+  '那张国风海报从配色到字体都拆开讲，最后自己上手改的时候豁然开朗。':'The Chinese-style poster was broken down from color to type. Editing it myself made everything click.',
+  '老师会停下来逐个看屏幕，指出哪里行距不对，这种反馈很珍贵。':'The teacher stopped at each screen and pointed out line spacing issues. That feedback was precious.',
+  '教室氛围很安静，大家都在改稿，偶尔互相看一眼成品，很舒服。':'The room was quiet with everyone revising. Occasional peeks at each other’s work felt comfortable.',
+  '以前只会套模板，这次才知道字体和留白之间的关系这么微妙。':'I only used templates before. Now I see the subtle relationship between type and white space.',
+  '做完的版面可以带走，贴在桌上看了好几天，越看越觉得有意思。':'I took the layout home and pinned it up. The more I looked, the more I found.',
+  '屏幕上那些红色的字一开始看不懂，跟着练完就全记住了。':'The red marks on screen made no sense at first. After practice I remembered them all.',
+  '老师讲课节奏偏快，但随时可以问，他会再演示一遍。':'The teacher spoke quickly, but questions were welcome and he would demo again.',
+  '落地窗边的位置很舒服，改稿改累了看一眼外面，灵感反而来了。':'The window seat was comfortable. Looking outside during revisions brought new ideas.',
+  '从称量开始一步一步来，原来配方上那几克差别真的会影响口感。':'We went step by step from weighing. Those few grams in the recipe really changed the taste.',
+  '挤花看起来简单，手一抖纹路就歪了，练了十几盘才有点样子。':'Piping looks simple, but a shaky hand ruins the pattern. It took a dozen trays to look right.',
+  '老师在白板上把配比写得清清楚楚，照着做第一次就成功了。':'The teacher wrote the ratios clearly on the board. Following them worked on the first try.',
+  '做完的曲奇装了满满一盒带回家，室友都问是不是买的。':'I took home a full box of cookies. My roommates asked if I had bought them.',
+  '烤炉一开整个教室都是黄油味，等出炉的那几分钟最煎熬。':'The room smelled of butter once the oven was on. Waiting for the bake was the hardest part.',
+  '给蛋糕胚抹面比想象中难，抹刀角度不对就会带出碎屑。':'Frosting a cake was harder than expected. The wrong spatula angle pulled up crumbs.',
+  '老师会先示范，再把半成品留给我们自己完成，节奏刚好。':'The teacher demonstrated first, then left the half-finished piece to us. The pace was right.',
+  '第一次做出像样的贝果，捏形状的时候手忙脚乱，烤出来却很惊喜。':'My first decent bagel was messy to shape but a pleasant surprise out of the oven.',
+  '大家戴着帽子和口罩认真挤花的样子很好笑，但成品真的很精致。':'Everyone in hats and masks piping seriously looked funny, but the results were delicate.',
+  '教室里设备很全，搅拌机、烤盘、裱花袋都在手边，不用自己准备。':'The room had everything: mixers, trays, and piping bags. Nothing had to be prepared.'
+});
+Object.assign(EN_DICT,{
+  '阿澄':'A-Cheng','叶岚':'Ye Lan','顾北':'Gu Bei','林一':'Lin Yi','沈青':'Shen Qing','江屿':'Jiang Yu','小满':'Xiaoman','青禾':'Qing He','郁金':'Yu Jin','周予':'Zhou Yu','苏叶':'Su Ye','何川':'He Chuan','陈桉':'Chen An','许知':'Xu Zhi','白露':'Bai Lu','林麦':'Lin Mai','程甜':'Cheng Tian','麦冬':'Mai Dong','安可':'An Ke','可视':'Ke Shi','朱砂':'Zhu Sha','小桔':'Xiao Ju','阿沐':'A Mu','团团':'Tuan Tuan',
+  '拿铁拉花冠军 · 5 年吧台经验':'Latte art champion · 5 years behind the bar','奶泡与拉花':'Milk foam and latte art','从奶泡的细腻度开始教，耐心到每个手势。':'Starts with milk texture and patiently guides every gesture.','连续两届城市拉花赛冠军，做过独立咖啡店主理。最擅长把看似很难的拉花拆成手腕角度、注入速度这样的细节，第一次上手也能拉出完整的图案。':'Two-time city latte art champion and former cafe owner. Breaks latte art into wrist angle and pour speed so first-timers can finish a full pattern.','带过 300+ 位体验者':'Has guided 300+ visitors',
+  '精品咖啡品鉴师 · 产地研究':'Specialty coffee taster · Origin research','风味与产地':'Flavor and origin','擅长讲风味和产地，把复杂的豆子讲得很好懂。':'Great at explaining flavor and origin, making complex beans easy to understand.','长期负责咖啡豆采购与杯测，跑过多个产地。会用水果、坚果这样的日常味道帮你建立风味坐标，再带你亲手冲煮，理解同一支豆子的不同可能。':'Handles green bean buying and cupping, has visited many origins. Uses familiar tastes like fruit and nuts to build a flavor map, then lets you brew to see the possibilities.','杯测记录 2000+ 支豆子':'Cupped 2000+ beans',
+  '人像摄影师 · 4 年':'Portrait photographer · 4 years','自然光人像':'Natural-light portraits','擅长自然光拍摄，会把镜头语言拆成简单的话。':'Shoots natural light beautifully and explains camera language simply.','专注自然光人像与街头肖像，作品多次入选本地影像展。擅长在普通场景里找到好光线，会先带你看懂光的方向，再让你按快门。':'Focuses on natural-light and street portraits, with work in local exhibitions. Finds good light in ordinary places and teaches you to read direction before shooting.','完成 120+ 组人像拍摄':'Completed 120+ portrait sessions',
+  '纪实摄影讲师':'Documentary photography instructor','观察与叙事':'Observation and storytelling','教你怎么观察日常里的画面，而不只是按快门。':'Teaches you to observe daily scenes, not just press the shutter.','纪录片摄影师出身，习惯用一组照片讲一个完整的故事。会带你练习观察人物与环境的细节，让照片不只是好看，还有内容。':'A documentary photographer who tells full stories with photo sets. Guides you to notice people and environment details so photos carry meaning.','参与 20+ 部纪录短片':'Worked on 20+ documentary shorts',
+  '花艺讲师 · 色彩搭配':'Floral instructor · Color styling','色彩与搭配':'Color and pairing','从花材认识讲到配色，做出来真的能带回家。':'Teaches flowers first, then color, and the bouquet really comes home with you.','花店主理人，擅长季节花材与色彩搭配。会先带你认识当天可用的花材，再一步步教你搭出层次，做出来的花束可以直接带走。':'Flower shop owner skilled in seasonal blooms and color. Introduces the day’s flowers, then layers them step by step. The bouquet is yours to take.','累计 500+ 束作品':'Created 500+ bouquets',
+  '婚礼花艺师':'Wedding florist','手捧与场景':'Bouquets and venues','擅长让手忙脚乱的人也能完成一束好看的花。':'Helps even flustered beginners finish a beautiful bouquet.','长期做婚礼与活动花艺，习惯面对零基础的体验者。会提前把步骤拆得很细，手忙脚乱时会在旁边帮你接住，成品比想象中好看。':'Experienced in wedding and event florals, used to total beginners. Breaks steps down finely and supports you when things get messy. The result is better than expected.','负责 80+ 场婚礼花艺':'Handled 80+ wedding florals',
+  '品牌设计师 · 6 年':'Brand designer · 6 years','版式与品牌':'Layout and branding','用真实案例讲排版，改稿时会告诉你为什么。':'Explains layout with real cases and tells you why each revision matters.','服务过多个消费品牌的视觉设计，习惯从真实需求出发。会拿实际案例拆开讲对齐、留白和层级，改稿时告诉你每一处调整背后的原因。':'Has designed for consumer brands and starts from real briefs. Breaks down alignment, white space, and hierarchy, explaining every revision.','主导 40+ 个品牌项目':'Led 40+ brand projects',
+  'UI 设计师':'UI designer','网格与规范':'Grids and systems','从网格和对齐入手，把抽象的审美变成规则。':'Starts with grids and alignment, turning abstract taste into rules.','专注产品界面与设计系统，相信审美可以被拆解成规则。会用网格和间距把"好看"讲清楚，让你在体验后也能自己判断一版面好不好。':'Focuses on interfaces and design systems, believing taste can be broken into rules. Explains good looks through grids and spacing so you can judge a layout yourself.','参与 15+ 款产品设计':'Worked on 15+ products',
+  '灯光助理 · 3 年片场经验':'Lighting assistant · 3 years on set','布光与测光':'Lighting and metering','会带你亲手摆灯，看懂一盏灯改变了什么。':'Lets you place lights yourself and see what one lamp changes.','在影视剧组做灯光助理，熟悉各类灯具与附件。会先关掉所有灯让你观察差别，再一盏盏打开，亲手感受光的位置如何改变画面情绪。':'A film lighting assistant familiar with lamps and modifiers. Turns all lights off, then on one by one, so you feel how position changes mood.','参与 30+ 场拍摄':'Worked on 30+ shoots',
+  '布景美术':'Set art','场景与道具':'Sets and props','擅长用简单的道具搭出有故事感的画面。':'Builds story-rich frames from simple props.','美术指导出身，擅长用有限预算搭出有质感的场景。会带你理解背景、地面和道具的关系，用最简单的材料完成一个完整的布景。':'An art director skilled at textured sets on small budgets. Explains the relationship between backdrop, floor, and props, then builds a full set from simple materials.','搭建 60+ 组场景':'Built 60+ sets',
+  '甜品师 · 法式烘焙':'Pastry chef · French baking','甜点与装饰':'Pastry and decoration','从称量讲到出炉，配比写得清清楚楚。':'Explains weighing through baking with clear ratios.','法式甜品出身，对配比和温度极其讲究。会把配方写在白板上，从称量、搅拌到装饰一步步带你做，第一次就能带一盒成品回家。':'Trained in French pastry, precise about ratios and temperature. Writes the recipe on the board and guides weighing, mixing, and decorating so you take a box home on day one.','研发 100+ 款甜品':'Developed 100+ desserts',
+  '面包师 · 5 年':'Baker · 5 years','面团与发酵':'Dough and fermentation','擅长带第一次捏面团的人做出像样的成品。':'Helps first-time dough handlers make a decent loaf.','专做手工面包，熟悉不同面粉和发酵方式。会教你感受面团的状态，从揉面到整形都手把手带，第一次做出的贝果也很像样。':'Specializes in artisan bread and flours. Teaches you to feel the dough and guides kneading to shaping. Your first bagel turns out well.','日均出炉 200+ 个面包':'Bakes 200+ loaves daily',
+  '彩妆师 · 影视剧组':'Makeup artist · Film crew','底妆与眼妆':'Base and eye makeup','从底妆到眼线一步步示范，手把手带练。':'Demonstrates base to eyeliner step by step and practices with you.','剧组彩妆师，熟悉不同肤质和镜头下的妆感。会先示范半张脸，再把另一端留给你练，手抖的时候会握着你的手带你找到发力点。':'Film makeup artist familiar with skin types and camera looks. Demonstrates half a face, leaves the other half to you, and holds your hand until you find the pressure point.','完成 90+ 组妆造':'Completed 90+ makeup looks',
+  '造型讲师':'Styling instructor','色彩诊断':'Color analysis','擅长色彩诊断，帮你找到适合自己的色系。':'Specializes in color analysis to find your best palette.','彩妆培训讲师，擅长根据肤色和气质做色彩诊断。会带你试遍色盘，找到最适合自己的那几个颜色，再教你怎么把它们用在日常妆里。':'Makeup trainer who reads skin tone and temperament. Tries the whole palette with you, picks your best shades, then shows how to wear them daily.','做过 400+ 次色彩诊断':'Completed 400+ color analyses',
+  '宠物美容师 · B 级':'Pet groomer · Level B','犬只护理':'Dog care','先从安抚狗狗讲起，再教剪毛的手势。':'Starts with calming the dog, then teaches cutting gestures.','持证宠物美容师，擅长处理胆小和敏感的犬只。会先教你读懂狗狗的情绪、让它放松，再带你做基础造型，整个节奏很稳。':'Certified groomer skilled with timid dogs. Teaches you to read emotions and relax the dog before basic styling. The pace stays steady.','护理 800+ 只狗狗':'Cared for 800+ dogs',
+  '猫咪护理师':'Cat care specialist','猫咪洗护':'Cat washing and care','对怕生的毛孩子特别有办法，节奏很稳。':'Great with shy cats and keeps a steady pace.','专注猫咪洗护与行为安抚，习惯慢慢来。会教你如何用毛巾包裹、如何观察猫的应激信号，再做清洁和梳理，结束时常有意外的治愈感。':'Focuses on cat washing and calm behavior. Teaches wrapping, stress signals, then cleaning and brushing. The end often feels unexpectedly healing.','服务 500+ 只猫咪':'Served 500+ cats',
+  '主理人 · 带教老师':'Director · Mentor','资深':'Senior','门店主理 · 全流程带教':'Shop lead · Full-process mentoring','把节奏放慢，先把职业的样子讲清楚，再带你上手。':'Slows the pace, explains the role clearly, then guides you hands-on.','的主理人，也是这家店的核心带教人。日常负责门店运营与体验课程设计，最了解这里的一天是怎么运转的。会从职业的真实状态讲起，把每个环节拆开，再让你亲手完成一件真实的小任务。':' The director and core mentor here. They run daily operations and design the experience, know how the day works, explain the real role, break down each step, and let you finish a small real task.','累计带教 600+ 位体验者':'Has guided 600+ visitors','带教老师':'Mentor','未公开':'Not public','相关艺术院校':'Related art school','多年一线从业经验':'Years of frontline experience',
+  '男':'Male','女':'Female','上海戏剧学院 舞台美术本科':'Shanghai Theatre Academy · Stage Design BA','曾在精品咖啡连锁品牌任门店主理，负责手冲赛事培训':'Former store lead at a specialty coffee chain, trained pour-over competitions','浙江传媒学院 播音主持本科':'Zhejiang University of Media and Communications · Broadcasting BA','自由咖啡师，连续两届城市拉花赛冠军':'Freelance barista and two-time city latte art champion','华东理工大学 食品科学本科':'East China University of Science and Technology · Food Science BA','咖啡生豆贸易与杯测工作 6 年，长期负责产地采购':'Six years in green coffee trade and cupping, long responsible for origin sourcing','北京电影学院 摄影本科':'Beijing Film Academy · Photography BA','商业人像摄影师，合作过多个服饰与生活方式品牌':'Commercial portrait photographer for fashion and lifestyle brands','中国美术学院 摄影本科':'China Academy of Art · Photography BA','专注自然光人像，作品多次入选本地影像展':'Focuses on natural-light portraits, shown in local exhibitions','中央戏剧学院 影视摄影本科':'Central Academy of Drama · Film Photography BA','纪录片摄影师，参与 20+ 部纪录短片拍摄':'Documentary photographer on 20+ short films','华中农业大学 园艺本科':'Huazhong Agricultural University · Horticulture BA','花店主理人，主攻季节花材与色彩课程开发':'Flower shop owner focused on seasonal blooms and color courses','中国美术学院 视觉传达本科':'China Academy of Art · Visual Communication BA','花艺讲师，长期做婚礼与商业空间花艺':'Floral instructor for weddings and commercial spaces','上海师范大学 艺术设计本科':'Shanghai Normal University · Art Design BA','婚礼花艺师，负责过 80+ 场婚礼现场':'Wedding florist for 80+ ceremonies','同济大学 视觉传达本科':'Tongji University · Visual Communication BA','品牌设计师，服务过多个消费品牌的全案视觉':'Brand designer for full visual systems of consumer brands','中央美术学院 视觉传达硕士':'Central Academy of Fine Arts · Visual Communication MA','资深品牌设计师，主导过 40+ 个品牌项目':'Senior brand designer who led 40+ brand projects','上海交通大学 计算机本科':'Shanghai Jiao Tong University · Computer Science BA','UI 设计师，专注产品界面与设计系统搭建':'UI designer focused on interfaces and design systems','上海戏剧学院 灯光设计本科':'Shanghai Theatre Academy · Lighting Design BA','影视灯光师，参与 20+ 品牌短片的布光':'Film lighting designer on 20+ brand films','北京电影学院 影视摄影本科':'Beijing Film Academy · Film Photography BA','剧组灯光助理，熟悉各类灯具与现场配光':'Crew lighting assistant familiar with lamps and on-site setup','中央美术学院 舞台美术本科':'Central Academy of Fine Arts · Stage Design BA','美术指导，专攻场景搭建与道具陈设':'Art director focused on sets and props','江南大学 食品科学与工程本科':'Jiangnan University · Food Science and Engineering BA','资深烘焙师，经营社区烘焙门店 10 年':'Senior baker who ran a neighborhood bakery for 10 years','法国蓝带厨艺学院 甜点专业':'Le Cordon Bleu · Pastry','法式甜品师，负责门店甜品研发与装饰课程':'French pastry chef handling dessert development and decoration courses','扬州大学 烹饪工艺本科':'Yangzhou University · Culinary Arts BA','手工面包师，专攻天然酵种与发酵工艺':'Artisan baker focused on natural starters and fermentation','东华大学 人物形象设计本科':'Donghua University · Image Design BA','彩妆讲师，时尚周与剧组合作化妆师':'Makeup instructor working with fashion weeks and film crews','北京电影学院 人物形象设计本科':'Beijing Film Academy · Image Design BA','剧组彩妆师，擅长镜头妆效与肤质处理':'Film makeup artist skilled in camera looks and skin treatment','上海戏剧学院 人物形象设计本科':'Shanghai Theatre Academy · Image Design BA','彩妆培训讲师，专注色彩诊断与个人风格':'Makeup trainer focused on color analysis and personal style','中国农业大学的动物医学本科':'China Agricultural University · Veterinary Medicine BA','认证宠物美容师，经营宠物护理门店':'Certified pet groomer running a pet care shop','江苏农牧科技职业学院 宠物养护专业':'Jiangsu Agri-animal Husbandry Vocational College · Pet Care','持证宠物美容师，擅长敏感犬只护理':'Certified groomer skilled with sensitive dogs','南京农业大学 动物科学本科':'Nanjing Agricultural University · Animal Science BA','猫咪护理师，专注猫咪洗护与行为安抚':'Cat care specialist focused on washing and behavior calming',
+  '选择预约日期':'Choose a booking date','上个月':'Previous month','下个月':'Next month','已选：':'Selected: ','预约后可在个人中心查看':'View it in Profile after booking','搜索方向 / 职业 / 关键词':'Search roles / keywords','清空搜索':'Clear search','暂不支付':'Pay later','第 46 天':'Day 46','点击带教人可查看详细背景。带教人会带你做真实任务，做不出来也没关系。':'Tap a mentor for detailed background. Mentors guide real tasks, and it is fine if it does not work out.','也许你会感兴趣':'You may also like','个方向':'paths','点开一座岛，就能看到它的真实体验。':'Open an island to see a real experience.','灯光':'Lighting','静安':'Jing’an','图/视频':'Photo/video','好评':'Positive','中/差评':'Mixed/negative','5星':'5 stars','体验者上传图片':'Visitor photo','全部':'All'
+});
+Object.assign(EN_DICT,{
+  '选择一个头像':'Choose an avatar','5 位女生 · 5 位男生，选一个最像你的。':'5 women and 5 men. Pick the one most like you.','使用我的岛屿画像作为头像':'Use my island portrait as avatar',
+  '没有找到这座岛，换个关键词试试。':'No island found. Try another keyword.','没有找到相关方向，换个关键词试试。':'No matching paths. Try another keyword.','距离和余位是模拟数据 · 下一座岛，随时可以跳':'Distances and spots are demo data · Another island is always within reach',
+  '查看全部评价':'See all reviews','点击查看大图':'Tap to enlarge','体验者上传图片':'Visitor photo','这是根据你走过的方向、打分和勾下的感受生成的观察，不是能力评价，也不是固定标签。':'This observation is based on the paths you tried, your ratings, and the feelings you selected. It is not an ability score or a fixed label.',
+  '到店核销二维码':'Check-in QR code','核销二维码 · 写体验日记':'Check-in QR · Write journal','群岛还等着你点亮':'Your archipelago is waiting','每体验一个职业，就会有一块新的岛屿浮现。':'Try a role and a new island will appear.','这是当时的记录，不做修改，也不重新打分。':'This is the record from that moment. Nothing is edited or rescored.',
+  '倒计时 ':'Countdown ','已到到店时间':'Arrival time reached','即将到店':'Arriving soon','超赞':'Amazing',' 起':'+',' 条预约记录':' bookings','条预约记录':'bookings','的相关结果':' results','选满 3 个，之后都可以改':'Pick 3; you can change them later','你被「':'You were drawn to "','」吸引，也清楚地放下了「':'", and clearly let go of "','」。方向不是想出来的，是一次次试出来的。':'". Direction is tried, not thought up.','」里反复出现的那种感觉，正是你在寻找的东西。可以继续往这个方向多走一步。':'", and that recurring feeling is what you are looking for. Take another step in this direction.','你已经知道「':'You already know "','」不太适合自己。能说清不想要什么，往往比什么都想试更接近答案。':'". Knowing what you do not want often gets closer to an answer than wanting everything.','你在「':'You gave positive signals on "','」上给出了正向信号。喜欢不是立刻定下方向的理由，只是多了一条线索：你偏好有明确产出、能看见结果的过程。下一次换一座相似的岛试试。':'". Liking is not an immediate answer, just another clue: you prefer visible outcomes. Try a similar island next.','你并不排斥影像这个方向，只是更在意画面形成的过程：拍摄让你消耗，后期修图让你投入。下一次可以离镜头远一点，试试灯光布景或图片编辑。':'You do not reject imaging itself. You care more about how the image forms: shooting drains you while editing engages you. Next time move farther from the camera and try set design or photo editing.','你还给「':'You also gave "','」打了 ':'" a rating of ',' 分，这类职业目前在你的偏好里排得比较靠前。':' , and this role ranks fairly high in your preferences.',' 分，这类职业暂时可以往后放一放。':' , so this role can wait for now.',
+  '登过一座岛、看过、决定不留下，你排除掉一个可能不适合的方向，也省下了未来几个月的纠结。':'You visited, looked, and decided not to stay. You ruled out a path and saved months of overthinking.','喜欢也不需要马上变成答案。你想再靠近一点，就把它记进跳岛日志，继续观察。':'Liking does not need to become an answer at once. If you want to move closer, note it in your journal and keep observing.',' 而':' while ','容易消耗你。':' drains you.',' 你更在意':' You care more about ','的过程比想象中难。':' was harder than expected.','最有意思的是':'The most interesting part was ','「':'"','」':'"',
+  '去体验一座职业岛，写下第一次感受，这里就会长出属于你的分析。':'Visit a role island and write your first impression. Your analysis will grow here.','周予拿着真实需求讲排版，第一次发现对齐和留白这么讲究。':'Zhou Yu explained layout with a real brief. I first saw how precise alignment and white space can be.','配色和工具都很有意思，但真正上手时希望节奏能慢一点。':'Colors and tools were interesting, but I wanted a slower pace hands-on.','在靠近与远离之间，你已经有自己的坐标':'Between moving closer and stepping back, you already have your own bearings','看过一座岛，留下一句还没想清楚的话。':'You visited an island and left a thought still taking shape.','慢慢来，每座岛都值得停一停。':'Take your time. Every island is worth a pause.','你正在靠近一类具体的工作气质':'You are moving closer to a specific working style','先看看，再决定要不要留下。':'Look first, then decide whether to stay.','排除，也是一种清晰的偏好':'Ruling out is also a clear preference','登录后查看你的跳岛记录':'Sign in to see your island records','还没有预约，先挑一座岛':'No bookings yet. Pick an island first.','体验日记已收进跳岛日志':'Journal saved to your island log','和你上次的选择不同':'Different from your last choice','你的画像才刚刚开始':'Your portrait is just beginning','离岛 / 再登岛':'Leave / Revisit','只记观察，不定论':'Observe, do not conclude','看重看得见的成果':'Values visible outcomes','已选择这位带教人':'Mentor selected','选择这位带教人':'Select this mentor','用半天试试看':'Try it for half a day','抗拒机械重复':'Dislikes mechanical repetition','已选择带教人':'Mentor selected','已切换为中文':'Switched to Chinese','长时间站着':'Standing for long',
+  '静安寺街道':'Jing’an Temple Area','湖南路街道':'Hunan Road Area','三里屯街道':'Sanlitun Area','北山街道':'Beishan Area','上海 · 徐汇 · 5km 内':'Shanghai · Xuhui · Within 5km','北京 · 朝阳 · 3km 内':'Beijing · Chaoyang · Within 3km','杭州 · 西湖 · 4km 内':'Hangzhou · West Lake · Within 4km',
+  '宠物美容师':'Pet Groomer','丸子头女生':'Woman with a bun','戴眼镜男生':'Man with glasses','都算有收获':'All felt useful','导师带练中':'Mentor-led practice','有明显好感':'Clearly liked','切换到这里':'Switch here','原始形象':'Original','短发女生':'Short-haired woman','长发女生':'Long-haired woman','卷发女生':'Curly-haired woman','马尾女生':'Woman with a ponytail','短发男生':'Short-haired man','卷发男生':'Curly-haired man',
+  '珠宝设计':'Jewelry design','皮具手工':'Leather craft','蛋糕装饰':'Cake decoration','巧克力师':'Chocolatier','咖啡品鉴':'Coffee tasting','胶片冲洗':'Film developing','视频剪辑':'Video editing','播客制作':'Podcast production','舞美设计':'Stage design','形象顾问':'Image consulting','宠物训练':'Pet training','儿童摄影':'Children photography','字体设计':'Type design','包装设计':'Packaging design','空间设计':'Space design','景观设计':'Landscape design','展览设计':'Exhibition design','婚礼策划':'Wedding planning'
+});
+Object.assign(EN_DICT,{
+  '这座岛，你登过了，也决定不留下。排除不是失败——它让你知道，比起重复和独自精细处理，你更在意交流、动手和看得见的反馈。下一次可以挑一座节奏不同的岛。':' You visited this island and decided not to stay. Ruling out is not failure: it shows you care more about conversation, hands-on work, and visible feedback than repetition or solo detail work. Try an island with a different pace next.','你只给「':'You only gave "','选满':'Choose',' 条预约':' bookings',
+  '寸头男生':'Man with a buzz cut','中分男生':'Man with a middle part','咖啡街区':'Coffee block','花艺市集':'Flower market','社区公园':'Community park','到店核销':'Check in','确认核销':'Confirm check-in','交流驱动':'Driven by conversation','探索面广':'Broad explorer','判断果断':'Decisive','保持开放':'Open-minded','新岛民':'New islander','陶艺师':'Ceramicist','调香师':'Perfumer','插画师':'Illustrator','调酒师':'Bartender','茶艺师':'Tea artist','园艺师':'Gardener','配音员':'Voice actor','美甲师':'Nail artist','修图师':'Photo editor','静安区':'Jing’an','徐汇区':'Xuhui','朝阳区':'Chaoyang','西湖区':'West Lake','已锁定':'Locked','地铁站':'Metro station','动手派':'Hands-on type','已探索':'Explored','感兴趣':'Interested','已点亮':'Lit up','已预约':'Booked','已认证':'Verified','擅长':'Good at','阿舟':'Azhou','其他':'Other','岛民':'Islander','喜欢':'Like','避开':'Avoid','木工':'Woodworking','上海':'Shanghai','北京':'Beijing','杭州':'Hangzhou','正北':'North','东北':'Northeast','正东':'East','东南':'Southeast','正南':'South','西南':'Southwest','正西':'West','西北':'Northwest','影棚':'Studio','百货':'Department store','经验':'Experience',
+  '咖':'Coffee','摄':'Photo','设':'Design','花':'Floral','焙':'Bake','宠':'Pet','写':'Write','音':'Music','手':'Craft','园':'Garden','妆':'Makeup','群':'Group','光':'Light','陶':'Clay','木':'Wood','香':'Scent','珠':'Jewelry','画':'Draw','酒':'Drinks','茶':'Tea','皮':'Leather','糕':'Cake','巧':'Chocolate','品':'Taste','胶':'Film','剪':'Edit','播':'Podcast','声':'Voice','舞':'Stage','形':'Image','甲':'Nails','训':'Train','童':'Kids','修':'Retouch','字':'Type','包':'Package','空':'Space','景':'Landscape','展':'Exhibit','婚':'Wedding','对':'Match','岛':'Island',
+  '月':'Month','日':'Day','一':'Mon','二':'Tue','三':'Wed','四':'Thu','五':'Fri','六':'Sat','年':'Year',' 年':' years',' 月':' months'
+});
+Object.assign(EN_DICT,{'还有 ':'In ','，之后都可以改':', and you can change them later','评分':'Rating'});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length)
 const EN_RULES=[
+  [/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$2/$3/$1'],
+  [/(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$1/$2'],
   [/跳岛的第\s*(\d+)\s*天/g,'Island Hop day $1'],
+  [/第\s*(\d+)\s*天/g,'Day $1'],
+  [/第\s*(\d+)\s*张/g,'Photo $1'],
+  [/(\d+)\s*年/g,'$1 years'],
   [/探索第\s*(\d+)\s*天/g,'Exploration day $1'],
   [/跳岛第\s*(\d+)\s*天/g,'Island Hop day $1'],
   [/已选\s*(\d+)\s*\/\s*3\s*个/g,'Selected $1/3'],
   [/(\d+)\s*条评价/g,'$1 reviews'],
   [/(\d+)\s*条/g,'$1 entries'],
+  [/1\s*小时\s*(\d+)\s*分/g,'1 hour $1 min'],
+  [/(\d+)\s*小时\s*(\d+)\s*分/g,'$1 hours $2 min'],
   [/(\d+)\s*小时/g,'$1 hours'],
   [/(\d+)\s*分钟/g,'$1 min'],
   [/(\d+)\s*天/g,'$1 days'],
@@ -784,8 +1008,8 @@ const EN_RULES=[
 function translateText(v){
   if(S.lang!=='en'||v==null)return v
   let s=String(v)
-  for(const [re,to] of EN_RULES)s=s.replace(re,to)
   if(EN_DICT[s]!=null)return EN_DICT[s]
+  for(const [re,to] of EN_RULES)s=s.replace(re,to)
   for(const k of EN_KEYS)if(s.includes(k))s=s.split(k).join(EN_DICT[k])
   return s
 }
@@ -1171,13 +1395,14 @@ function dateCardHtml(){
   const total=new Date(y,m,0).getDate()
   const first=new Date(y,m-1,1).getDay()
   const cells='<span class="date-day blank"></span>'.repeat(first)+Array.from({length:total},(_,n)=>`<button class="date-day ${n+1===d?'on':''}" data-action="date-day" data-day="${n+1}">${n+1}</button>`).join('')
-  const months=Array.from({length:12},(_,n)=>`<option value="${n+1}" ${n+1===m?'selected':''}>${n+1} 月</option>`).join('')
+  const months=Array.from({length:12},(_,n)=>`<option value="${n+1}" ${n+1===m?'selected':''}>${n+1}${S.lang==='en'?'':'月'}</option>`).join('')
+  const week=S.lang==='en'?['S','M','T','W','T','F','S']:['日','一','二','三','四','五','六']
   return `<div id="bookingDate" class="card section-anchor" style="padding:16px;margin-top:24px">
-    <div style="display:flex;align-items:center;justify-content:space-between"><div><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--primary)">BOOKING DATE</p><h2 style="margin:4px 0 0;font-size:16px">选择预约日期</h2></div><span class="pill default">${y} 年</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><div><p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--primary)">BOOKING DATE</p><h2 style="margin:4px 0 0;font-size:16px">选择预约日期</h2></div><span class="pill default">${y}${S.lang==='en'?'':'年'}</span></div>
     <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px"><button class="date-nav" data-action="date-month" data-delta="-1" aria-label="上个月">‹</button><select class="date-select" data-field="bookingMonth">${months}</select><button class="date-nav" data-action="date-month" data-delta="1" aria-label="下个月">›</button></div>
-    <div class="date-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="date-week">${week.map(w=>`<span>${w}</span>`).join('')}</div>
     <div class="date-grid">${cells}</div>
-    <p class="smallnote" style="margin-top:12px">已选：${y} 年 ${m} 月 ${d} 日 · 预约后可在个人中心查看</p>
+    <p class="smallnote" style="margin-top:12px">${S.lang==='en'?('Selected: '+m+'/'+d+'/'+y+' · View it in Profile after booking'):('已选：'+y+' 年 '+m+' 月 '+d+' 日 · 预约后可在个人中心查看')}</p>
   </div>`
 }
 function ring(g,size,cls='',extra=''){return `<div class="ring ${cls}" style="width:${size}px;height:${size}px;${extra}"><span style="font-size:${Math.round(size*.38)}px">${esc(g)}</span></div>`}
