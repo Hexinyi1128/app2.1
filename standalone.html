@@ -110,6 +110,8 @@ button{color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
 .ring::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid currentColor;opacity:.22}
 .ring span{font-weight:700;letter-spacing:.08em;line-height:1}
 .mentor-avatar{display:block;flex:none;object-fit:cover;border-radius:50%;border:1px solid rgba(113,201,206,.35);background:#E3FDFD}
+.profile-avatar{display:block;flex:none;width:58px;height:58px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#E3FDFD;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 8px 20px rgba(34,84,90,.16)}
+.profile-avatar img,.profile-avatar svg{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
 .portrait-stage{position:relative;border-radius:18px;overflow:hidden;background:#CBF1F5}
 .portrait-stage img{display:block;width:100%;height:auto}
 .look-strip{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
@@ -996,7 +998,7 @@ Object.assign(EN_DICT,{
   '月':'Month','日':'Day','一':'Mon','二':'Tue','三':'Wed','四':'Thu','五':'Fri','六':'Sat','年':'Year',' 年':' years',' 月':' months'
 });
 Object.assign(EN_DICT,{'还有 ':'In ','，之后都可以改':', and you can change them later','评分':'Rating'});
-Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews','学历背景':'Education','工作背景':'Work background','关于 TA':'About','带教风格':'Mentoring style','以上信息来自店铺公开资料与历史体验者反馈。':'This information comes from public store data and past visitor feedback.','到店 ':'arrival ','到店':'Arrival','年经验':' years experience','不用急，跟着导师走。':'No rush, just follow the mentor.','不用急着做得好，先注意自己哪一刻注意力最集中。':'No rush to be good. First notice when you feel most focused.','今天的带练导师':'Today’s mentor','到店核销码':'Check-in code','待使用':'Unused','此刻感觉如何？':'How are you feeling?','随手记一下，等下写日记时用得上。':'Note it now; it will help when you write your journal.','预约成功，登岛已锁定。':'Booking confirmed. Your spot is locked.','去预约记录查看':'View bookings','已定位 ·':'Located ·','门店实景 · 已认证导师':'Store photo · Verified mentor','认证':'Verified','地图复位':'Reset map','请确认已为体验者提供本次服务。':'Please confirm this service has been provided.','核销码':'Code','武汉市':'Wuhan','武汉':'Wuhan','江夏区':'Jiangxia District','江夏':'Jiangxia'});
+Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews','学历背景':'Education','工作背景':'Work background','关于 TA':'About','带教风格':'Mentoring style','以上信息来自店铺公开资料与历史体验者反馈。':'This information comes from public store data and past visitor feedback.','到店 ':'arrival ','到店':'Arrival','年经验':' years experience','不用急，跟着导师走。':'No rush, just follow the mentor.','不用急着做得好，先注意自己哪一刻注意力最集中。':'No rush to be good. First notice when you feel most focused.','今天的带练导师':'Today’s mentor','到店核销码':'Check-in code','待使用':'Unused','此刻感觉如何？':'How are you feeling?','随手记一下，等下写日记时用得上。':'Note it now; it will help when you write your journal.','预约成功，登岛已锁定。':'Booking confirmed. Your spot is locked.','去预约记录查看':'View bookings','已定位 ·':'Located ·','门店实景 · 已认证导师':'Store photo · Verified mentor','认证':'Verified','地图复位':'Reset map','请确认已为体验者提供本次服务。':'Please confirm this service has been provided.','核销码':'Code','武汉市':'Wuhan','武汉':'Wuhan','江夏区':'Jiangxia District','江夏':'Jiangxia','我的岛屿画像':'My island portrait','你走过的每座岛，都会长成你身上的一部分。':'Every island you have walked becomes part of you.','换过多少种颜色，就成了现在的你。':'The colors you have tried make you who you are now.','原始形象':'Original','我的画像':'My portrait','我试过的方向':'Paths I have tried','点击图标看看另一个自己':'Tap an icon to see another side of yourself','每走过一座岛，画像就多一种可能。点上面的图标切换形象，试试不同方向的自己。':'Every island adds a new possibility. Tap the icons to switch looks and try different versions of yourself.','你的工作画像':'Your work portrait','基于探索与偏好':'Based on exploration and preferences'});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length)
 const EN_RULES=[
   [/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$2/$3/$1'],
@@ -2459,27 +2461,28 @@ function viewAvatar(){
   const explored=[...new Set(S.records.map(r=>r.islandId))].filter(id=>AVATAR_PROPS[id])
   const analysis=avatarAnalysis()
   const look=(S.avatarLook&&AVATAR_IMG[S.avatarLook])?S.avatarLook:'base'
+  const lookName=translateText(AVATAR_LOOK_NAME[look]||'原始形象')
   return `<div class="screen">
     <div class="hdr tight" style="padding-bottom:36px">${hdrDeco()}<div class="content">
       ${backBar('<span style="font-size:10px;color:rgba(113,201,206,.7)">MY AVATAR</span>')}
       <p style="margin:16px 0 0;font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(113,201,206,.7)">ISLAND SELF-PORTRAIT</p>
-      <h1 style="margin:8px 0 0;font-size:26px;letter-spacing:-.5px">我的岛屿画像</h1>
-      <p style="margin:8px 0 0;font-size:12px;line-height:1.7;color:rgba(113,201,206,.85)">你走过的每座岛，都会长成你身上的一部分。<br>换过多少种颜色，就成了现在的你。</p>
+      <h1 style="margin:8px 0 0;font-size:26px;letter-spacing:-.5px">${S.lang==='en'?'My island portrait':'我的岛屿画像'}</h1>
+      <p style="margin:8px 0 0;font-size:12px;line-height:1.7;color:rgba(113,201,206,.85)">${S.lang==='en'?'Every island you have walked becomes part of you.<br>The colors you have tried make you who you are now.':'你走过的每座岛，都会长成你身上的一部分。<br>换过多少种颜色，就成了现在的你。'}</p>
     </div></div>
     <div class="pad overlap" style="margin-top:-24px">
       <div class="card" style="padding:14px">
-        <div class="portrait-stage"><img src="${AVATAR_IMG[look]}" alt="${esc(AVATAR_LOOK_NAME[look]||'我的画像')}"></div>
-        <p style="margin:12px 0 0;text-align:center;font-size:12px;font-weight:700;color:var(--deep)">${esc(AVATAR_LOOK_NAME[look]||'原始形象')}</p>
+        <div class="portrait-stage"><img src="${AVATAR_IMG[look]}" alt="${esc(lookName)}"></div>
+        <p style="margin:12px 0 0;text-align:center;font-size:12px;font-weight:700;color:var(--deep)">${esc(lookName)}</p>
       </div>
       ${explored.length?`<div class="card" style="padding:18px;margin-top:14px">
-        <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:15px">我试过的方向</h2><span style="font-size:10px;color:var(--muted)">点击图标看看另一个自己</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:15px">${S.lang==='en'?'Paths I have tried':'我试过的方向'}</h2><span style="font-size:10px;color:var(--muted)">${S.lang==='en'?'Tap an icon to see another side of yourself':'点击图标看看另一个自己'}</span></div>
         <div class="look-strip" style="margin-top:14px">
-          ${[{id:'base',p:AVATAR_PROPS[explored[0]||'photo']||AVATAR_PROPS.photo},...explored.map(id=>({id,p:AVATAR_PROPS[id]}))].map(({id,p})=>{const on=look===id;return `<button class="look-tile ${on?'on':''}" data-action="avatar-look" data-look="${id}" title="${esc(AVATAR_LOOK_NAME[id]||p.label)}"><span class="look-ico" style="${id==='base'?'':'color:'+p.color}">${id==='base'?ICON.brush:`<svg viewBox="-28 -28 56 56">${p.svg}</svg>`}</span><span class="look-name">${esc(AVATAR_LOOK_NAME[id]||p.label)}</span></button>`}).join('')}
+          ${[{id:'base',p:AVATAR_PROPS[explored[0]||'photo']||AVATAR_PROPS.photo},...explored.map(id=>({id,p:AVATAR_PROPS[id]}))].map(({id,p})=>{const on=look===id;const nm=translateText(AVATAR_LOOK_NAME[id]||p.label);return `<button class="look-tile ${on?'on':''}" data-action="avatar-look" data-look="${id}" title="${esc(nm)}"><span class="look-ico" style="${id==='base'?'':'color:'+p.color}">${id==='base'?ICON.brush:`<svg viewBox="-28 -28 56 56">${p.svg}</svg>`}</span><span class="look-name">${esc(nm)}</span></button>`}).join('')}
         </div>
-        <p class="smallnote" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">每走过一座岛，画像就多一种可能。点上面的图标切换形象，试试不同方向的自己。</p>
+        <p class="smallnote" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">${S.lang==='en'?'Every island adds a new possibility. Tap the icons to switch looks and try different versions of yourself.':'每走过一座岛，画像就多一种可能。点上面的图标切换形象，试试不同方向的自己。'}</p>
       </div>`:''}
       <div class="card" style="padding:20px;margin-top:14px">
-        <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:16px">你的工作画像</h2><span style="font-size:10px;color:var(--muted)">基于探索与偏好</span></div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:16px">${S.lang==='en'?'Your work portrait':'你的工作画像'}</h2><span style="font-size:10px;color:var(--muted)">${S.lang==='en'?'Based on exploration and preferences':'基于探索与偏好'}</span></div>
         <h3 style="margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--deep)">${analysis.headline}</h3>
         <p style="margin:10px 0 0;font-size:12px;line-height:1.9;color:var(--ink)">${esc(analysis.summary)}</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${analysis.traits.map(t=>pill(t,'green')).join('')}</div>
@@ -2541,10 +2544,12 @@ function bookingCountdown(b){
 }
 function viewProfile(){
   const logged=S.loggedIn
+  const avatarKey=(S.avatarLook&&AVATAR_IMG[S.avatarLook])?S.avatarLook:'base'
+  const avatarMedia=S.profile.avatar!=null?presetAvatarSvg(S.profile.avatar):`<img src="${AVATAR_IMG[avatarKey]}" alt="">`
   return `<div class="screen">
     <div class="hdr" style="padding-bottom:56px">${hdrDeco()}<div class="content">
       <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(113,201,206,.7)">MY ACCOUNT</p>
-      <div style="display:flex;align-items:center;gap:14px;margin-top:18px"><button data-action="avatar-picker" title="点击更换头像" style="flex:none;width:58px;height:58px;padding:0;border:1px solid rgba(255,255,255,.9);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 8px 20px rgba(34,84,90,.16)">${S.profile.avatar!=null?presetAvatarSvg(S.profile.avatar):ring('岛',44)}</button><div style="min-width:0"><h1 style="margin:0;font-size:24px;letter-spacing:-.5px">${logged?esc(S.profile.nickname):'未登录'}</h1><p style="margin:6px 0 0;font-size:11px;color:rgba(113,201,206,.85)">${logged?esc(S.profile.signature||''):'登录后查看你的跳岛记录'}</p><p style="margin:4px 0 0;font-size:9px;color:var(--muted)">跳岛第 ${S.profile.islandDays} 天 · 点头像可更换</p></div></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:18px"><button class="profile-avatar" data-action="avatar-picker" title="点击更换头像">${avatarMedia}</button><div style="min-width:0"><h1 style="margin:0;font-size:24px;letter-spacing:-.5px">${logged?esc(S.profile.nickname):'未登录'}</h1><p style="margin:6px 0 0;font-size:11px;color:rgba(113,201,206,.85)">${logged?esc(S.profile.signature||''):'登录后查看你的跳岛记录'}</p><p style="margin:4px 0 0;font-size:9px;color:var(--muted)">跳岛第 ${S.profile.islandDays} 天 · 点头像可更换</p></div></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px">${[['预约',S.bookings.length],['登岛',S.records.length],['日志',S.records.length]].map(([l,v])=>`<div class="glass-strong" style="padding:10px 6px;border-radius:16px;text-align:center"><p style="margin:0;font-size:18px;font-weight:800;line-height:1">${v}</p><p style="margin:6px 0 0;font-size:9px;color:rgba(113,201,206,.85)">${l}</p></div>`).join('')}</div>
     </div></div>
     <div class="pad overlap" style="margin-top:-26px">
