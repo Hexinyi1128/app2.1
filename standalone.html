@@ -1827,7 +1827,9 @@ function avatarSvg(){
     <path d="M153 187 q7 6 14 0" stroke="#B96A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   </svg>`
 }
+const ISLAND_IMG={photo:'./images/islands/photo.png',retouch:'./images/islands/pet.png'}
 function islandArtSvg(idx,id){
+  if(ISLAND_IMG[id])return `<svg viewBox="0 0 160 120" aria-hidden="true"><image href="${ISLAND_IMG[id]}" x="20" y="0" width="120" height="120" preserveAspectRatio="xMidYMid meet"/></svg>`
   const themes=[
     {land:'#C8DFC2',edge:'#EADFC0',tree:'#7FA98C',roof:'#C79F7A',house:'#F2E7D2'},
     {land:'#E3FDFD',edge:'#F2FDFD',tree:'#A6E3E9',roof:'#CBF1F5',house:'#FFFFFF'},
