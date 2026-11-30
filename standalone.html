@@ -137,6 +137,9 @@ button{color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
 .login-field svg{width:17px;height:17px;flex:none;color:var(--deep)}
 .login-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px;color:var(--ink)}
 .login-field input::placeholder{color:var(--muted)}
+.login-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px;padding:4px;border-radius:16px;background:var(--page)}
+.login-tab{padding:10px 4px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:12px;font-weight:700}
+.login-tab.on{background:#fff;color:var(--deep);box-shadow:0 4px 12px rgba(113,201,206,.16)}
 .login-divider{display:flex;align-items:center;gap:10px;margin:24px 0 14px;color:var(--muted);font-size:10px;letter-spacing:.12em}
 .login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -724,7 +727,7 @@ function buildReviews(){
 DATA.reviews=buildReviews()
 
 const S = {
-  screen:'login',stack:[],step:1,interests:[],nickname:'',lang:'zh',
+  screen:'login',stack:[],step:1,interests:[],nickname:'',lang:'zh',accountId:null,loginMethod:'wechat',
   profile:{...DATA.user,interests:[],signature:'慢慢来，每座岛都值得停一停。',avatar:null},editDraft:{nickname:'',signature:''},location:DATA.user.location,
   selectedIslandId:'coffee',storeId:null,levelId:'light',filter:'recommend',custom:['后期修图'],
   booking:null,tasksDone:['t1'],mood:null,elapsed:84*60+16,
@@ -746,11 +749,11 @@ const EN_DICT={
   '首页':'Home','附近':'Nearby','岛屿':'Islands','我的':'Profile','画像':'Portrait','跳岛':'Island Hop',
   '下一座岛，哪座？':'Which island next?','下一座岛':'Next island','下一座':'Next','返回首页':'Back home','返回上一页':'Back','返回':'Back','回到首页':'Back to home','从一座岛继续探索':'Keep exploring an island',
   '搜索':'Search','搜索方向与职业':'Search roles and paths','修改定位':'Change location','当前位置':'Current location','附近的方向':'Nearby paths','附近的岛':'Nearby islands','点击展开':'Tap to expand','为你推荐':'Recommended for you','全部职业':'All roles','按距离排序':'Sort by distance','按热度排序':'Sort by popularity','查看更多':'See more','查看全部':'See all','收起':'Show less','展开':'Show more','点击任意处关闭':'Tap anywhere to close','关闭':'Close','取消':'Cancel','确认':'Confirm','完成':'Done','更多':'More','敬请期待':'Coming soon',
-  '登录 / 注册':'Sign in / Sign up','登录':'Sign in','登录，继续跳岛':'Sign in to keep hopping','手机号 / 昵称':'Phone / nickname','验证码（测试可留空）':'Code (optional in demo)','测试入口':'Demo entry','本地游客登陆':'Continue as guest','游客模式仅用于演示，数据只保存在当前页面。':'Guest mode is for demo only; data stays on this page.','这是个演示账号，数据只保存在当前页面。':'Demo account only. Data is saved on this page.',
+  '登录 / 注册':'Sign in / Sign up','登录':'Sign in','登录，继续跳岛':'Sign in to keep hopping','手机号 / 昵称':'Phone / nickname','验证码（测试可留空）':'Code (optional in demo)','测试入口':'Demo entry','本地游客登陆':'Continue as guest','游客模式仅用于演示，数据只保存在当前页面。':'Guest mode is for demo only; data stays on this page.','这是个演示账号，数据只保存在当前页面。':'Demo account only. Data is saved on this page.','微信':'WeChat','邮箱':'Email','手机号':'Phone number','微信昵称':'WeChat nickname','邮箱地址':'Email address','密码（演示可任意填写）':'Password (any value in demo)','验证码（演示可任意填写）':'Code (any value in demo)','三种方式进入，每个账号都有自己独立的探索记录。':'Three ways in. Every account keeps its own exploration history.','首次登录会自动创建新账号；新账号从空白状态开始，等待你自己去探索。':'First sign-in creates a new account. It starts empty, ready for you to explore.','请填写邮箱地址':'Enter your email address','请填写手机号':'Enter your phone number','请填写微信昵称':'Enter a WeChat nickname','请填写正确的邮箱地址':'Enter a valid email address','请填写正确的手机号':'Enter a valid phone number','新账号已创建，从空白开始探索':'New account created. Start from a blank slate.','欢迎回来':'Welcome back','账号不存在':'Account not found',
   '与其想几个月，不如先跳一座岛。':'Instead of overthinking, hop onto an island first.','兴趣选择':'Interests','选择 3 个你的兴趣与好奇':'Pick 3 things you are curious about','不用想清楚为什么。选中 3 个让你愿意多看一眼的方向就够了。':'No need to overthink. Pick 3 directions you want a second look.','已选':'Selected','开始我的探索':'Start exploring','跳过，先随便逛逛':'Skip and look around','兴趣线索已记下，先跳一座岛试试':'Interests saved. Try an island first.',
   '咖啡':'Coffee','摄影':'Photography','设计':'Design','花艺':'Floral','烘焙':'Baking','宠物':'Pets','写作':'Writing','音乐':'Music','手作':'Crafts','园艺':'Gardening','化妆':'Makeup','社群':'Community',
   '嗨，':'Hi, ','探索第':'Exploration day','定位已更新':'Location updated','本周热门':'Popular this week','新手友好':'Beginner friendly','作品可带走':'Take your work home','适合周末':'Great for weekends','半天限定':'Half-day only','色彩搭配':'Color styling','小众方向':'Hidden gem','毛孩子友好':'Pet friendly',
-  'MY ACCOUNT':'My account','跳岛第':'Island Hop day','点头像可更换':'Tap avatar to change','预约':'Bookings','登岛':'Visits','日志':'Journal','语言':'Language','预约记录':'Bookings','跳岛日志':'Island journal','账号信息':'Account info','切换账号':'Switch account','编辑个人资料':'Edit profile','请先登录':'Please sign in first','已登录':'Signed in','未登录':'Not signed in','已切换为':'Switched to','头像已更新':'Avatar updated','个人资料已更新':'Profile updated','请填写用户名':'Please enter a nickname','退出登录':'Sign out','已退出登录':'Signed out','已登录 · 演示账号':'Signed in · demo account',
+  'MY ACCOUNT':'My account','跳岛第':'Island Hop day','点头像可更换':'Tap avatar to change','预约':'Bookings','登岛':'Visits','日志':'Journal','语言':'Language','预约记录':'Bookings','跳岛日志':'Island journal','账号信息':'Account info','切换账号':'Switch account','编辑个人资料':'Edit profile','请先登录':'Please sign in first','已登录':'Signed in','未登录':'Not signed in','已切换为':'Switched to','头像已更新':'Avatar updated','个人资料已更新':'Profile updated','请填写用户名':'Please enter a nickname','退出登录':'Sign out','已退出登录':'Signed out','已登录 · 演示账号':'Signed in · demo account','登录方式':'Sign-in method','账号':'Account','当前定位':'Current location','登录状态':'Sign-in status','每个账号的数据独立保存，互不共享。':'Each account saves its own data separately.','登录其他账号':'Sign in to another account','使用微信、邮箱或手机号':'Use WeChat, email, or phone number','切换到这个账号':'Switch to this account','已是当前账号':'Current account','已切换账号':'Account switched','当前账号的数据会保存在本机，其他账号看不到。':'This account is saved on this device and hidden from other accounts.',
   '每一座准备登的岛，都在这里等你。':'Every island you plan to visit is here.','已完成':'Completed','待体验':'Upcoming','待完成':'Pending','想再登岛':'Want to revisit','已排除':'Ruled out','待观察':'Watching','还没有预约记录':'No bookings yet','回到首页挑一座岛，选好日期就能预约。':'Pick an island on home and choose a date to book.','再挑一座岛':'Pick another island','登岛方式':'Visit type','带练导师':'Mentor','集合地点':'Meeting point','预约金额':'Amount','开始体验':'Start experience','这次体验已完成，记录收进跳岛日志。':'Completed. The record is in your journal.','取消预约':'Cancel booking','已取消预约':'Booking cancelled','确认预约 · 登岛':'Confirm & book','预约成功':'Booking confirmed','还有':'In ',
   '确认并支付':'Confirm & pay','完成登岛预约':'Complete booking','应付金额':'Amount due','包含导师带练与全部材料，无额外费用。':'Includes mentor guidance and all materials. No extra fees.','选择支付方式':'Choose payment method','演示环境，不会真实扣款':'Demo only; no real charge.','微信支付':'WeChat Pay','支付宝':'Alipay','银行卡':'Bank card','跳岛余额':'Island balance','立即支付 ¥':'Pay now ¥','支付成功':'Payment successful',
   '跳岛地图':'Island map','每尝试一个职业，就点亮一块岛屿碎片。':'Try a role, light up an island piece.','慢慢拼出你的职业群岛':'Build your career archipelago','慢慢拼出职业群岛':'Build your archipelago','已点亮的碎片':'Lit pieces','探索越多，群岛越完整':'The more you explore, the fuller the map','群岛还等着你点亮':'Your archipelago is waiting','去体验一座职业岛，回来就会多一块碎片。':'Visit an island and a new piece will appear.','离岛也是一种解锁：排除掉的方向，同样是你走过的岛。':'Leaving an island counts too: ruled-out paths are part of your journey.','这座岛还没登过，先去预约试试':'You have not visited this island yet. Try booking first.',
@@ -804,6 +807,103 @@ function setLang(lang){
   S.lang=lang==='en'?'en':'zh'
   try{localStorage.setItem('hop-lang',S.lang)}catch(e){}
   document.documentElement.lang=S.lang==='en'?'en':'zh-CN'
+}
+const ACCOUNTS_KEY='hop-accounts-v1'
+const SESSION_KEY='hop-session-v1'
+const PERSIST_KEYS=['profile','editDraft','location','selectedIslandId','storeId','levelId','filter','custom','booking','tasksDone','mood','elapsed','diary','outcome','preview','flowEntryId','activeSummaryId','records','preferences','insight','careerAffinity','activeStore','carouselIndex','reviewsExpanded','mapTargetStore','selectedMentor','searchQuery','mapQuery','bookings','bookingDate','activeBookingId','mapPan','storeMapPan','mapZoom','mapHeadCollapsed','storesHidden','mapFullscreen','payMethod','geo','mapCenter','autoLocation','reviewTab','reviewLimit','likedReviews','avatarLook','feedbackDraftId','feedbackDrafts','feedbackDoneIds','interests','nickname']
+function readJson(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function writeJson(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+function blankDiary(){return {fun:[],hard:[],excitement:5,feelings:DATA.diary.feelings.map(f=>({...f,on:false})),discovery:'',funOther:'',hardOther:'',rating:0}}
+function makeBlankState(acc){
+  const d=new Date(Date.now()+8*3600*1000)
+  const nickname=acc&&acc.nickname||'新岛民'
+  return {
+    profile:{nickname,islandDays:1,interests:[],signature:'',avatar:null,id:acc&&acc.id||null,location:DATA.user.location},
+    editDraft:{nickname,signature:''},location:DATA.user.location,
+    selectedIslandId:'coffee',storeId:null,levelId:'light',filter:'recommend',custom:[],
+    booking:null,tasksDone:[],mood:null,elapsed:0,
+    diary:blankDiary(),outcome:'leave',preview:null,flowEntryId:null,activeSummaryId:null,
+    records:[],preferences:[],insight:'',careerAffinity:{},
+    activeStore:'s_coffee',carouselIndex:0,reviewsExpanded:false,mapTargetStore:null,selectedMentor:null,
+    searchQuery:'',mapQuery:'',bookings:[],bookingDate:{year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate()},activeBookingId:null,
+    mapPan:{x:0,y:0},storeMapPan:{x:0,y:0},mapZoom:1,mapHeadCollapsed:false,storesHidden:false,mapFullscreen:false,payMethod:'wechat',
+    geo:{lat:31.224,lng:121.445},mapCenter:{lat:31.224,lng:121.445},autoLocation:true,
+    reviewTab:'all',reviewLimit:6,likedReviews:[],avatarLook:null,
+    feedbackDraftId:null,feedbackDrafts:{},feedbackDoneIds:{},interests:[],nickname
+  }
+}
+function loadAccountList(){const list=readJson(ACCOUNTS_KEY,[]);return Array.isArray(list)?list:[]}
+function saveAccountList(list){writeJson(ACCOUNTS_KEY,list)}
+function currentAccount(){return loadAccountList().find(a=>a.id===S.accountId)||null}
+function defaultNickname(method,id){
+  const v=String(id||'').trim()
+  if(method==='email')return (v.split('@')[0]||'新岛民').slice(0,12)
+  if(method==='phone')return '岛民'+v.slice(-4)
+  return v.slice(0,12)||'新岛民'
+}
+function maskAccountId(acc){
+  const v=String(acc.identifier||'')
+  if(acc.method==='email')return v.replace(/^(.{1,2}).*(@.*)$/,'$1***$2')
+  if(acc.method==='phone')return v.replace(/^(\d{3})\d{4}(\d{4})$/,'$1****$2')
+  return v
+}
+function getOrCreateAccount(method,identifier,nickname){
+  const clean=String(identifier||'').trim()
+  const key=method+':'+clean.toLowerCase()
+  const list=loadAccountList()
+  let acc=list.find(a=>a.key===key)
+  let isNew=false
+  if(!acc){
+    acc={id:'u_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),key,method,identifier:clean,nickname:nickname||defaultNickname(method,clean),createdAt:Date.now()}
+    list.push(acc);saveAccountList(list)
+    writeJson('hop-account-state-'+acc.id,makeBlankState(acc))
+    isNew=true
+  }
+  return {acc,isNew}
+}
+function saveAccountState(){
+  if(!S.loggedIn||!S.accountId)return
+  const data={}
+  PERSIST_KEYS.forEach(k=>{try{data[k]=JSON.parse(JSON.stringify(S[k]))}catch(e){data[k]=S[k]}})
+  writeJson('hop-account-state-'+S.accountId,data)
+  const list=loadAccountList(),acc=list.find(a=>a.id===S.accountId)
+  if(acc&&S.profile&&S.profile.nickname&&acc.nickname!==S.profile.nickname){acc.nickname=S.profile.nickname;saveAccountList(list)}
+}
+function applyAccountState(data){
+  const base=makeBlankState(currentAccount()||{id:S.accountId,nickname:S.profile.nickname||'新岛民'})
+  PERSIST_KEYS.forEach(k=>{
+    const v=data&&data[k]!=null?data[k]:base[k]
+    try{S[k]=JSON.parse(JSON.stringify(v))}catch(e){S[k]=v}
+  })
+  S.homeList=DATA.islands.map(x=>x.id)
+}
+function loginAccount(acc,isNew){
+  saveAccountState()
+  S.accountId=acc.id
+  applyAccountState(readJson('hop-account-state-'+acc.id,null))
+  S.loggedIn=true;S.stack=[];S.sheet=null;S.screen=isNew?'onboarding':'home'
+  writeJson(SESSION_KEY,acc.id)
+  render()
+}
+function restoreSession(){
+  const id=readJson(SESSION_KEY,null)
+  if(!id)return
+  const acc=loadAccountList().find(a=>a.id===id)
+  if(!acc)return
+  S.accountId=acc.id
+  applyAccountState(readJson('hop-account-state-'+acc.id,null))
+  S.loggedIn=true;S.screen='home'
+}
+function logoutAccount(){
+  saveAccountState()
+  S.loggedIn=false;S.accountId=null;S.screen='login';S.stack=[];S.sheet=null
+  try{localStorage.removeItem(SESSION_KEY)}catch(e){}
+  render()
+}
+function switchToAccount(id){
+  const acc=loadAccountList().find(a=>a.id===id)
+  if(!acc){showToast('账号不存在');return}
+  loginAccount(acc,false)
 }
 let toastTimer=null, timerId=null, upcomingTimer=null, verifyTimer=null
 let mapDrag=null, mapMoved=false
@@ -1549,6 +1649,10 @@ function sceneArt(id){
 }
 
 function viewLogin(){
+  const method=S.loginMethod||'wechat'
+  const methods=[['wechat','微信','WECHAT'],['email','邮箱','EMAIL'],['phone','手机号','PHONE']]
+  const label=method==='email'?'邮箱地址':method==='phone'?'手机号':'微信昵称'
+  const secret=method==='email'?`<div class="login-field">${ICON.spark}<input id="loginSecret" type="password" maxlength="32" placeholder="密码（演示可任意填写）"></div>`:method==='phone'?`<div class="login-field">${ICON.spark}<input id="loginSecret" inputmode="numeric" maxlength="6" placeholder="验证码（演示可任意填写）"></div>`:''
   return `<div class="screen" style="padding-top:0">
     <div class="login-hero" style="margin:0;border-radius:0 0 30px 30px;padding:64px 20px 60px">
       <div style="position:relative;z-index:1">
@@ -1561,13 +1665,12 @@ function viewLogin(){
     <div class="login-card">
       <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--primary)">WELCOME BACK</p>
       <h2 style="margin:8px 0 0;font-size:20px">登录，继续跳岛</h2>
-      <p style="margin:8px 0 0;font-size:11px;line-height:1.7;color:var(--muted)">记录你上过的岛，也留着下一次想去的方向。</p>
-      <div class="login-field">${ICON.user}<input id="loginPhone" inputmode="tel" maxlength="11" placeholder="手机号 / 昵称"></div>
-      <div class="login-field">${ICON.spark}<input id="loginCode" maxlength="6" placeholder="验证码（测试可留空）"></div>
+      <p style="margin:8px 0 0;font-size:11px;line-height:1.7;color:var(--muted)">三种方式进入，每个账号都有自己独立的探索记录。</p>
+      <div class="login-tabs">${methods.map(([id,name,en])=>`<button class="login-tab ${method===id?'on':''}" data-action="login-method" data-method="${id}" aria-label="${name}" title="${en}">${name}</button>`).join('')}</div>
+      <div class="login-field">${ICON.user}<input id="loginIdentifier" ${method==='phone'?'inputmode="tel" maxlength="11"':''} placeholder="${label}" autocomplete="off"></div>
+      ${secret}
       <div style="margin-top:20px">${btn('登录 / 注册','login-submit','deep')}</div>
-      <div class="login-divider">测试入口</div>
-      <button class="btn light" data-action="login-guest"><span>本地游客登陆</span><span class="arrow">${ICON.arrow}</span></button>
-      <p style="margin:14px 0 0;text-align:center;font-size:10px;color:var(--muted)">游客模式仅用于演示，数据只保存在当前页面。</p>
+      <p style="margin:14px 0 0;text-align:center;font-size:10px;line-height:1.7;color:var(--muted)">首次登录会自动创建新账号；新账号从空白状态开始，等待你自己去探索。</p>
     </div>
   </div>`
 }
@@ -2206,7 +2309,7 @@ function viewProfile(){
       </div>
       <button class="card" data-action="edit-profile" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:14px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(113,201,206,.1),#fff);color:var(--primary);font-size:12px;font-weight:700">✎ 编辑个人资料</button>
       <div style="margin-top:12px">${logged?`<button data-action="logout" class="card" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;color:var(--off);font-size:13px;font-weight:700">${ICON.logout} 退出登录</button>`:btn('登录 / 注册','login','deep')}</div>
-      <p class="smallnote" style="text-align:center;margin-top:24px">这是个演示账号，数据只保存在当前页面。</p>
+      <p class="smallnote" style="text-align:center;margin-top:24px">当前账号的数据会保存在本机，其他账号看不到。</p>
       ${footer()}
     </div>
   </div>`
@@ -2378,15 +2481,25 @@ function sheetHtml(){
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${PRESET_AVATARS.map((c,i)=>`<button data-action="choose-avatar" data-idx="${i}" title="${c.name}" style="padding:0;border:2px solid ${S.profile.avatar===i?'var(--primary)':'transparent'};border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:1">${presetAvatarSvg(i)}</button>`).join('')}</div>
     <button data-action="choose-avatar" data-idx="-1" style="display:block;width:100%;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:99px;background:${S.profile.avatar==null?'var(--mistlight)':'#fff'};color:var(--deep);font-size:11px;font-weight:700">使用我的岛屿画像作为头像</button>
   </div>`
-  if(S.sheet==='account-info')return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div><p style="margin:0 0 12px;font-size:15px;font-weight:700">账号信息</p>
-    <div class="sheet-item"><span><strong>昵称</strong><small>${esc(S.profile.nickname)}</small></span></div>
-    <div class="sheet-item"><span><strong>账号</strong><small>demo@islandhop</small></span></div>
-    <div class="sheet-item"><span><strong>当前定位</strong><small>${esc(S.location)}</small></span></div>
-    <div class="sheet-item"><span><strong>登录状态</strong><small>${S.loggedIn?'已登录':'未登录'}</small></span></div>
-  </div>`
-  if(S.sheet==='switch-account')return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div><p style="margin:0 0 4px;font-size:15px;font-weight:700">切换账号</p><p style="margin:0 0 12px;font-size:11px;color:var(--muted)">选择一个演示账号继续使用。</p>
-    ${['林漫','阿岛','小屿'].map(n=>`<button class="sheet-item" data-action="choose-account" data-value="${n}"><span><strong>${n}</strong><small>${n===S.profile.nickname?'当前账号':'切换到这个账号'}</small></span>${n===S.profile.nickname?ICON.check:ICON.right}</button>`).join('')}
-  </div>`
+  if(S.sheet==='account-info'){
+    const acc=currentAccount()
+    const methodName=acc?({wechat:'微信',email:'邮箱',phone:'手机号'}[acc.method]||acc.method):'—'
+    return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div><p style="margin:0 0 12px;font-size:15px;font-weight:700">账号信息</p>
+      <div class="sheet-item"><span><strong>昵称</strong><small>${esc(S.profile.nickname)}</small></span></div>
+      <div class="sheet-item"><span><strong>登录方式</strong><small>${methodName}</small></span></div>
+      <div class="sheet-item"><span><strong>账号</strong><small>${esc(acc?maskAccountId(acc):'—')}</small></span></div>
+      <div class="sheet-item"><span><strong>当前定位</strong><small>${esc(S.location)}</small></span></div>
+      <div class="sheet-item"><span><strong>登录状态</strong><small>${S.loggedIn?'已登录':'未登录'}</small></span></div>
+    </div>`
+  }
+  if(S.sheet==='switch-account'){
+    const list=loadAccountList()
+    const nameOf=m=>({wechat:'微信',email:'邮箱',phone:'手机号'}[m]||m)
+    return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div><p style="margin:0 0 4px;font-size:15px;font-weight:700">切换账号</p><p style="margin:0 0 12px;font-size:11px;color:var(--muted)">每个账号的数据独立保存，互不共享。</p>
+      ${list.map(acc=>{const on=acc.id===S.accountId;return `<button class="sheet-item" data-action="choose-account" data-id="${acc.id}"><span><strong>${esc(acc.nickname)}</strong><small>${nameOf(acc.method)} · ${esc(maskAccountId(acc))}</small></span>${on?ICON.check:ICON.right}</button>`}).join('')}
+      <button class="sheet-item" data-action="go-login"><span><strong>登录其他账号</strong><small>使用微信、邮箱或手机号</small></span>${ICON.right}</button>
+    </div>`
+  }
   return ''
 }
 
@@ -2403,6 +2516,7 @@ function render(){
   const views={login:viewLogin,onboarding:viewOnboarding,home:viewHome,search:viewSearch,map:viewMap,unlock:viewUnlock,detail:viewDetail,storeInfo:viewStoreInfo,allReviews:viewAllReviews,experience:viewExperience,verify:viewVerify,diary:viewDiary,result:viewResult,journal:viewJournal,summary:viewSummary,avatar:viewAvatar,profile:viewProfile,storeMap:viewStoreMap,bookings:viewBookings,bookingDetail:viewBookingDetail,payment:viewPayment,bookingSuccess:viewBookingSuccess}
   app.innerHTML=(views[S.screen]||viewHome)()+navHtml()+toastHtml()+sheetHtml()+miniHeaderHtml()+locFabHtml()+sectionMiniHtml()+floatingBackHtml()+lightboxHtml()
   translateDom(app)
+  saveAccountState()
   if(screenChanged)window.scrollTo(0,pendingScrollRestore!=null?pendingScrollRestore:0)
   pendingScrollRestore=null
   bindDynamic()
@@ -2549,15 +2663,23 @@ app.addEventListener('click',e=>{
   if(!el)return
   const a=el.dataset.action
   switch(a){
-    case 'login-submit':case 'login-guest':{
-      S.loggedIn=true
-      if(a==='login-guest')showToast('已进入本地游客模式')
-      S.stack=[];S.screen='onboarding';render()
+    case 'login-method':S.loginMethod=el.dataset.method;render();break
+    case 'login-submit':{
+      const method=S.loginMethod||'wechat'
+      const input=document.getElementById('loginIdentifier')
+      const value=((input&&input.value)||'').trim()
+      if(!value){showToast(method==='email'?'请填写邮箱地址':method==='phone'?'请填写手机号':'请填写微信昵称');break}
+      if(method==='email'&&!/^\S+@\S+\.\S+$/.test(value)){showToast('请填写正确的邮箱地址');break}
+      if(method==='phone'&&!/^\d{6,15}$/.test(value)){showToast('请填写正确的手机号');break}
+      const nickname=method==='wechat'?value:defaultNickname(method,value)
+      const {acc,isNew}=getOrCreateAccount(method,value,nickname)
+      loginAccount(acc,isNew)
+      showToast(isNew?'新账号已创建，从空白开始探索':'欢迎回来')
       break
     }
     case 'onboard-next':S.step=2;render();break
     case 'onboard-finish':finishOnboarding();break
-    case 'onboard-skip':finishOnboarding({interests:DATA.user.interests.slice(),nickname:DATA.user.nickname});break
+    case 'onboard-skip':finishOnboarding({interests:[],nickname:S.profile.nickname});break
     case 'interest':{
       const id=el.dataset.id
       if(!S.interests.includes(id)&&S.interests.length>=3){showToast('最多选 3 个，先取消一个再换');break}
@@ -2626,9 +2748,10 @@ app.addEventListener('click',e=>{
     }
     case 'account-info':if(!S.loggedIn){showToast('请先登录');break}S.sheet='account-info';render();break
     case 'switch-account':if(!S.loggedIn){showToast('请先登录');break}S.sheet='switch-account';render();break
-    case 'choose-account':S.profile.nickname=el.dataset.value;S.nickname=el.dataset.value;S.sheet=null;render();showToast('已切换为 '+el.dataset.value);break
-    case 'logout':S.loggedIn=false;render();showToast('已退出登录');break
-    case 'login':S.loggedIn=true;render();showToast('已登录 · 演示账号');break
+    case 'choose-account':switchToAccount(el.dataset.id);showToast('已切换账号');break
+    case 'go-login':logoutAccount();break
+    case 'logout':logoutAccount();showToast('已退出登录');break
+    case 'login':S.loggedIn=false;S.screen='login';render();break
     case 'island-piece':showToast('先去体验「'+el.dataset.name+'」，回来点亮这块碎片');break
     case 'unlock-island':{
       const id=el.dataset.id
@@ -2826,6 +2949,7 @@ app.addEventListener('input',e=>{
   if(f==='discovery'){S.diary.discovery=e.target.value;const c=document.getElementById('discCount');if(c)c.textContent=e.target.value.length}
   if(f==='funOther')S.diary.funOther=e.target.value
   if(f==='hardOther')S.diary.hardOther=e.target.value
+  saveAccountState()
 })
 app.addEventListener('change',e=>{if(e.target.dataset.field==='bookingMonth')e.target.dispatchEvent(new Event('input',{bubbles:true}))})
 
@@ -2868,12 +2992,13 @@ app.addEventListener('wheel',e=>{
 window.addEventListener('scroll',()=>{
   updateMiniHeader();updateSectionHead()
 },{passive:true})
+restoreSession()
 const scannedCode=new URLSearchParams(location.search).get('verify')
 if(scannedCode){
-  S.pendingVerify=scannedCode
-  S.screen='verify'
   try{history.replaceState(null,'',location.pathname)}catch(e){}
+  if(S.loggedIn){S.pendingVerify=scannedCode;S.screen='verify'}
 }
+window.addEventListener('beforeunload',saveAccountState)
 render()
 startAutoLocation()
 </script>
