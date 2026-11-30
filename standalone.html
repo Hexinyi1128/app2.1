@@ -996,7 +996,7 @@ Object.assign(EN_DICT,{
   '月':'Month','日':'Day','一':'Mon','二':'Tue','三':'Wed','四':'Thu','五':'Fri','六':'Sat','年':'Year',' 年':' years',' 月':' months'
 });
 Object.assign(EN_DICT,{'还有 ':'In ','，之后都可以改':', and you can change them later','评分':'Rating'});
-Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews'});
+Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews','学历背景':'Education','工作背景':'Work background','关于 TA':'About','带教风格':'Mentoring style','以上信息来自店铺公开资料与历史体验者反馈。':'This information comes from public store data and past visitor feedback.','到店 ':'arrival ','到店':'Arrival','年经验':' years experience'});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length)
 const EN_RULES=[
   [/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$2/$3/$1'],
@@ -1008,6 +1008,7 @@ const EN_RULES=[
   [/探索第\s*(\d+)\s*天/g,'Exploration day $1'],
   [/跳岛第\s*(\d+)\s*天/g,'Island Hop day $1'],
   [/已选\s*(\d+)\s*\/\s*3\s*个/g,'Selected $1/3'],
+  [/(\d+)\s*条预约/g,(m,n)=>n==='1'?'1 booking':n+' bookings'],
   [/(\d+)\s*条评价/g,'$1 reviews'],
   [/(\d+)\s*条/g,'$1 entries'],
   [/1\s*小时\s*(\d+)\s*分/g,'1 hour $1 min'],
@@ -1976,11 +1977,11 @@ function viewHome(){
         const fbLevel=fbRec?(DATA.levels.find(x=>x.name===fbRec.level)||DATA.levels[0]):null
         const feedbackRow=fbIsland?`<div style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.82)">
             <span style="color:var(--primary)">${ICON.journal}</span>
-            <b style="flex:1;min-width:0;font-size:12px">你有一条${fbIsland.name}的未完成反馈</b>
-            <button class="go-feedback" data-action="go-feedback" data-id="${fbIsland.id}" data-level="${fbLevel.id}" style="flex:none;padding:8px 12px;border:0;border-radius:99px;background:var(--deep);color:#fff;font-size:10px;font-weight:700">点击去反馈</button>
+            <b style="flex:1;min-width:0;font-size:12px">${S.lang==='en'?('You have unfinished feedback for '+translateText(fbIsland.name)):('你有一条'+fbIsland.name+'的未完成反馈')}</b>
+            <button class="go-feedback" data-action="go-feedback" data-id="${fbIsland.id}" data-level="${fbLevel.id}" style="flex:none;padding:8px 12px;border:0;border-radius:99px;background:var(--deep);color:#fff;font-size:10px;font-weight:700">${S.lang==='en'?'Give feedback':'点击去反馈'}</button>
           </div>`:''
         return `<div class="card" style="padding:18px 20px;margin-bottom:14px;background:linear-gradient(135deg,#71C9CE,#A6E3E9)">
-          <div class="upcoming-head" style="display:flex;align-items:center;justify-content:space-between"><p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:#fff">UPCOMING · 待完成</p>${pill(pending.length+' 条预约')}</div>
+          <div class="upcoming-head" style="display:flex;align-items:center;justify-content:space-between"><p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:#fff">${S.lang==='en'?'UPCOMING · Pending':'UPCOMING · 待完成'}</p>${pill(S.lang==='en'?(pending.length+' booking'+(pending.length===1?'':'s')):(pending.length+' 条预约'))}</div>
           <div style="display:grid;gap:10px;margin-top:14px">${pending.map(b=>{
             const bi=findIsland(b.islandId),bl=findLevel(b.levelId)
             const bst=findStore(b.storeId)||DATA.stores.find(x=>x.islandId===b.islandId)||DATA.stores[0]
@@ -1988,8 +1989,8 @@ function viewHome(){
             return `<div style="padding:12px;border-radius:16px;background:rgba(255,255,255,.82)">
               <div style="display:flex;align-items:center;gap:10px">
                 ${ring(bi.glyph,38)}
-                <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><b style="font-size:12px">${bi.name}</b>${pill('已锁定','green')}</div><p style="margin:3px 0 0;font-size:10px;color:var(--muted)">${bookingDate(b)} · ${bl.name} · 到店 ${arrivalTime(bst.id)}</p></div>
-                <button data-action="reminder-start" data-id="${b.id}" style="flex:none;padding:8px 12px;border:0;border-radius:99px;background:var(--primary);color:#fff;font-size:10px;font-weight:700">待完成</button>
+                <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><b style="font-size:12px">${translateText(bi.name)}</b>${pill('已锁定','green')}</div><p style="margin:3px 0 0;font-size:10px;color:var(--muted)">${bookingDate(b)} · ${translateText(bl.name)} · ${S.lang==='en'?'arrival':'到店'} ${arrivalTime(bst.id)}</p></div>
+                <button data-action="reminder-start" data-id="${b.id}" style="flex:none;padding:8px 12px;border:0;border-radius:99px;background:var(--primary);color:#fff;font-size:10px;font-weight:700">${S.lang==='en'?'Pending':'待完成'}</button>
               </div>
               <div style="display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:14px;${cd.soon?'background:linear-gradient(135deg,rgba(95,185,191,.18),rgba(166,227,233,.12));border:1px solid rgba(95,185,191,.4)':'background:var(--mistlight)'}">
                 <span style="color:${cd.soon?'#B05D56':'var(--primary)'}">${ICON.clock}</span>
@@ -1999,7 +2000,7 @@ function viewHome(){
             </div>`
           }).join('')}</div>
           ${feedbackRow}
-          <button data-action="nav-bookings" style="display:block;margin:12px auto 0;border:0;background:none;color:var(--primary);font-size:10px;font-weight:700">查看我的预约 →</button>
+          <button data-action="nav-bookings" style="display:block;margin:12px auto 0;border:0;background:none;color:var(--primary);font-size:10px;font-weight:700">${S.lang==='en'?'View my bookings':'查看我的预约'} →</button>
         </div>`
       })()}
       <div class="card" style="padding:20px">
@@ -2009,8 +2010,8 @@ function viewHome(){
         </div>
         <div id="recoCarouselHost">${carouselHtml(homeList)}</div>
         <div style="margin-top:10px">
-          <p id="homeHint" style="margin:8px 0 0;text-align:center;font-size:11px;color:var(--muted)">${S.bookings.length?`已有 ${S.bookings.length} 条预约，可在个人中心查看。`:'先看看，再决定要不要留下。'}</p>
-          ${S.bookings.length?`<button data-action="nav-bookings" style="display:block;margin:8px auto 0;border:0;background:none;color:var(--primary);font-size:11px;font-weight:700">查看我的预约 →</button>`:''}
+          <p id="homeHint" style="margin:8px 0 0;text-align:center;font-size:11px;color:var(--muted)">${S.bookings.length?(S.lang==='en'?(S.bookings.length+' booking'+(S.bookings.length===1?'':'s')+' · View in profile'):('已有 '+S.bookings.length+' 条预约，可在个人中心查看。')):(S.lang==='en'?'Look first, then decide whether to stay.':'先看看，再决定要不要留下。')}</p>
+          ${S.bookings.length?`<button data-action="nav-bookings" style="display:block;margin:8px auto 0;border:0;background:none;color:var(--primary);font-size:11px;font-weight:700">${S.lang==='en'?'View my bookings':'查看我的预约'} →</button>`:''}
         </div>
       </div>
       <div style="margin-top:14px"><div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:16px">${S.lang==='en'?'Near you':'离你很近'}</h2><button data-action="nav-map" style="border:0;background:none;color:var(--muted);font-size:11px">打开地图 →</button></div>
@@ -2685,19 +2686,20 @@ function sheetHtml(){
     const st=findStore(S.activeMentor&&S.activeMentor.storeId)||DATA.stores[0]
     const m=mentorsOf(st)[(S.activeMentor&&S.activeMentor.idx)||0]||mentorsOf(st)[0]
     const sel=S.selectedMentor&&S.selectedMentor.storeId===st.id&&S.selectedMentor.idx===(S.activeMentor&&S.activeMentor.idx)
+    const yearsLabel=S.lang==='en'?translateText(m.years)+' experience':m.years+'经验'
     return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div>
-      <div style="display:flex;align-items:center;gap:12px">${mentorAvatar(st.id,(S.activeMentor&&S.activeMentor.idx)||0,m.name,54)}<div style="min-width:0"><p style="margin:0;font-size:17px;font-weight:800;color:var(--deep)">${esc(m.name)}</p><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${esc(m.title)} · ${esc(m.years)}经验</p></div>${pill('已认证','green')}</div>
-      <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">${pill(m.gender,'mist')}${pill(m.years+'经验','mist')}${pill('擅长 '+m.specialty,'mist')}</div>
-      <p style="margin:18px 0 0;font-size:11px;font-weight:700;color:var(--primary)">学历背景</p>
+      <div style="display:flex;align-items:center;gap:12px">${mentorAvatar(st.id,(S.activeMentor&&S.activeMentor.idx)||0,m.name,54)}<div style="min-width:0"><p style="margin:0;font-size:17px;font-weight:800;color:var(--deep)">${esc(m.name)}</p><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${esc(m.title)} · ${esc(yearsLabel)}</p></div>${pill('已认证','green')}</div>
+      <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">${pill(m.gender,'mist')}${pill(yearsLabel,'mist')}${pill('擅长 '+m.specialty,'mist')}</div>
+      <p style="margin:18px 0 0;font-size:11px;font-weight:700;color:var(--primary)">${S.lang==='en'?'Education':'学历背景'}</p>
       <p style="margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--ink)">${esc(m.education)}</p>
-      <p style="margin:14px 0 0;font-size:11px;font-weight:700;color:var(--primary)">工作背景</p>
+      <p style="margin:14px 0 0;font-size:11px;font-weight:700;color:var(--primary)">${S.lang==='en'?'Work background':'工作背景'}</p>
       <p style="margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--ink)">${esc(m.background)}</p>
       <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">${pill(m.credential,'mist')}${pill(m.works,'mist')}</div>
-      <p style="margin:18px 0 0;font-size:11px;font-weight:700;color:var(--primary)">关于 TA</p>
+      <p style="margin:18px 0 0;font-size:11px;font-weight:700;color:var(--primary)">${S.lang==='en'?'About':'关于 TA'}</p>
       <p style="margin:8px 0 0;font-size:12px;line-height:1.85;color:var(--ink)">${esc(m.about)}</p>
-      <p style="margin:16px 0 0;font-size:11px;font-weight:700;color:var(--primary)">带教风格</p>
+      <p style="margin:16px 0 0;font-size:11px;font-weight:700;color:var(--primary)">${S.lang==='en'?'Mentoring style':'带教风格'}</p>
       <p style="margin:8px 0 0;font-size:12px;line-height:1.8;color:var(--ink)">${esc(m.style)}</p>
-      <p class="smallnote" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">以上信息来自店铺公开资料与历史体验者反馈。</p>
+      <p class="smallnote" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">${S.lang==='en'?'This information comes from public store data and past visitor feedback.':'以上信息来自店铺公开资料与历史体验者反馈。'}</p>
       ${S.mentorPickMode?`<button class="btn" data-action="choose-mentor" style="margin-top:16px">${sel?'已选择这位带教人':'选择这位带教人'}</button>`:''}
     </div>`
   }
