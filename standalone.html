@@ -980,7 +980,7 @@ Object.assign(EN_DICT,{
   '选择预约日期':'Choose a booking date','上个月':'Previous month','下个月':'Next month','已选：':'Selected: ','预约后可在个人中心查看':'View it in Profile after booking','搜索方向 / 职业 / 关键词':'Search roles / keywords','清空搜索':'Clear search','暂不支付':'Pay later','第 46 天':'Day 46','点击带教人可查看详细背景。带教人会带你做真实任务，做不出来也没关系。':'Tap a mentor for detailed background. Mentors guide real tasks, and it is fine if it does not work out.','也许你会感兴趣':'You may also like','个方向':'paths','点开一座岛，就能看到它的真实体验。':'Open an island to see a real experience.','灯光':'Lighting','静安':'Jing’an','图/视频':'Photo/video','好评':'Positive','中/差评':'Mixed/negative','5星':'5 stars','体验者上传图片':'Visitor photo','全部':'All'
 });
 Object.assign(EN_DICT,{
-  '选择一个头像':'Choose an avatar','5 位女生 · 5 位男生，选一个最像你的。':'5 women and 5 men. Pick the one most like you.','使用我的岛屿画像作为头像':'Use my island portrait as avatar',
+  '选择一个头像':'Choose an avatar','5 位女生 · 5 位男生，选一个最像你的。':'5 women and 5 men. Pick the one most like you.','使用默认头像':'Use default avatar',
   '没有找到这座岛，换个关键词试试。':'No island found. Try another keyword.','没有找到相关方向，换个关键词试试。':'No matching paths. Try another keyword.','距离和余位是模拟数据 · 下一座岛，随时可以跳':'Distances and spots are demo data · Another island is always within reach',
   '查看全部评价':'See all reviews','点击查看大图':'Tap to enlarge','体验者上传图片':'Visitor photo','这是根据你走过的方向、打分和勾下的感受生成的观察，不是能力评价，也不是固定标签。':'This observation is based on the paths you tried, your ratings, and the feelings you selected. It is not an ability score or a fixed label.',
   '到店核销二维码':'Check-in QR code','核销二维码 · 写体验日记':'Check-in QR · Write journal','群岛还等着你点亮':'Your archipelago is waiting','每体验一个职业，就会有一块新的岛屿浮现。':'Try a role and a new island will appear.','这是当时的记录，不做修改，也不重新打分。':'This is the record from that moment. Nothing is edited or rescored.',
@@ -1712,6 +1712,9 @@ const PRESET_AVATARS=[
   {name:'寸头男生',gender:'male',bg:'#EDE6DC',cloth:'#B09070',hair:'#5E4332',skin:'#F5D8C6'},
   {name:'中分男生',gender:'male',bg:'#E3FDFD',cloth:'#3E9BA2',hair:'#2E2A28',skin:'#FBE0D0'}
 ]
+function defaultAvatarSvg(){
+  return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#CBF1F5"/><circle cx="32" cy="24" r="11" fill="#fff" opacity=".92"/><path d="M12 60c1.6-11.5 9.6-17.5 20-17.5S50.4 48.5 52 60Z" fill="#fff" opacity=".92"/></svg>`
+}
 function presetAvatarSvg(idx){
   const c=PRESET_AVATARS[idx]
   if(!c)return ''
@@ -2544,8 +2547,7 @@ function bookingCountdown(b){
 }
 function viewProfile(){
   const logged=S.loggedIn
-  const avatarKey=(S.avatarLook&&AVATAR_IMG[S.avatarLook])?S.avatarLook:'base'
-  const avatarMedia=S.profile.avatar!=null?presetAvatarSvg(S.profile.avatar):`<img src="${AVATAR_IMG[avatarKey]}" alt="">`
+  const avatarMedia=S.profile.avatar!=null?presetAvatarSvg(S.profile.avatar):defaultAvatarSvg()
   return `<div class="screen">
     <div class="hdr" style="padding-bottom:56px">${hdrDeco()}<div class="content">
       <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(113,201,206,.7)">MY ACCOUNT</p>
@@ -2733,7 +2735,7 @@ function sheetHtml(){
   </div>`
   if(S.sheet==='avatar-picker')return `<div class="sheet-mask" data-action="close-sheet"></div><div class="sheet"><div class="handle"></div><p style="margin:0 0 4px;font-size:15px;font-weight:700">选择一个头像</p><p style="margin:0 0 14px;font-size:11px;color:var(--muted)">5 位女生 · 5 位男生，选一个最像你的。</p>
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${PRESET_AVATARS.map((c,i)=>`<button data-action="choose-avatar" data-idx="${i}" title="${c.name}" style="padding:0;border:2px solid ${S.profile.avatar===i?'var(--primary)':'transparent'};border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:1">${presetAvatarSvg(i)}</button>`).join('')}</div>
-    <button data-action="choose-avatar" data-idx="-1" style="display:block;width:100%;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:99px;background:${S.profile.avatar==null?'var(--mistlight)':'#fff'};color:var(--deep);font-size:11px;font-weight:700">使用我的岛屿画像作为头像</button>
+    <button data-action="choose-avatar" data-idx="-1" style="display:block;width:100%;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:99px;background:${S.profile.avatar==null?'var(--mistlight)':'#fff'};color:var(--deep);font-size:11px;font-weight:700">使用默认头像</button>
   </div>`
   if(S.sheet==='account-info'){
     const acc=currentAccount()
