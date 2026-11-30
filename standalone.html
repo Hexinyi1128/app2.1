@@ -1273,6 +1273,16 @@ const AVATAR_PROPS={
   light:{label:'灯光',color:'#E5B93F',svg:`<g><circle cy="-7" r="12" fill="#F6DC78" stroke="#D9A93B" stroke-width="2"/><rect x="-6" y="5" width="12" height="8" rx="2" fill="#B8B8B8"/><path d="M-8 -7 L-15 -11 M8 -7 L15 -11 M0 -19 L0 -25" stroke="#E5B93F" stroke-width="2.4" stroke-linecap="round"/></g>`},
   retouch:{label:'宠物美容',color:'#8FB98A',svg:`<g><ellipse cy="6" rx="11" ry="9" fill="#A8C69C"/><circle cx="-11" cy="-5" r="5" fill="#A8C69C"/><circle cx="-4" cy="-11" r="5" fill="#A8C69C"/><circle cx="5" cy="-11" r="5" fill="#A8C69C"/><circle cx="12" cy="-5" r="5" fill="#A8C69C"/></g>`}
 }
+const ISLAND_PROP_SVG={
+  photo:`<g><rect x="52" y="46" width="36" height="24" rx="6" fill="#3E9BA2"/><rect x="63" y="40" width="14" height="8" rx="3" fill="#2B5D63"/><circle cx="70" cy="58" r="9" fill="#E3FDFD" stroke="#22545A" stroke-width="2.5"/><circle cx="70" cy="58" r="4" fill="#A6E3E9"/><rect x="98" y="43" width="16" height="22" rx="2" fill="#fff" stroke="#A6E3E9" stroke-width="2" transform="rotate(8 106 54)"/><circle cx="106" cy="50" r="2.5" fill="#F6C85F"/><path d="M100 62l6-7 6 5" stroke="#71C9CE" stroke-width="2" fill="none"/></g>`,
+  coffee:`<g><ellipse cx="68" cy="70" rx="24" ry="4" fill="#FFF8F0"/><path d="M55 48h25l-3 18q-.5 4-5 4H63q-4.5 0-5-4Z" fill="#FFF8F0" stroke="#A97E5C" stroke-width="2"/><path d="M80 52q10-2 9 5t-10 5" fill="none" stroke="#A97E5C" stroke-width="3"/><ellipse cx="67.5" cy="48" rx="12.5" ry="3.5" fill="#C89B70"/><path d="M62 42q4-5 0-9M72 42q4-5 0-9" stroke="#A97E5C" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#8B5E3C"><ellipse cx="103" cy="56" rx="5" ry="3" transform="rotate(-30 103 56)"/><ellipse cx="113" cy="62" rx="5" ry="3" transform="rotate(28 113 62)"/></g><path d="M101 56q4-3 6 0M111 62q3 3 6 0" stroke="#FFF8F0" stroke-width="1" fill="none"/></g>`,
+  design:`<g><rect x="52" y="40" width="34" height="28" rx="3" fill="#fff" stroke="#8C9BC4" stroke-width="2"/><path d="M57 62l8-10 6 6 6-8 6 12" fill="none" stroke="#7C8FC4" stroke-width="2"/><circle cx="60" cy="48" r="3" fill="#E87373"/><g transform="translate(101 54) rotate(-12)"><path d="M-16 -10 C0 -14 18 -7 18 3 C18 12 6 17 -4 14 C-12 12 -12 5 -6 3 C-1 2 0 -3 -4 -4 C-10 -6 -13 -8 -16 -10Z" fill="#F5E6D3" stroke="#8C7B6B" stroke-width="2"/><circle cx="8" cy="-4" r="2.6" fill="#E87373"/><circle cx="13" cy="3" r="2.6" fill="#F2C14E"/><circle cx="6" cy="9" r="2.6" fill="#7FB8A0"/></g></g>`,
+  florist:`<g><path d="M80 70V43M80 62L64 45M80 61L96 44" stroke="#6E9E77" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M71 61q-11-6-13 1 8 2 13 2ZM89 58q11-7 14 0-8 3-14 3Z" fill="#7FA98C"/><g fill="#F3A0B0"><circle cx="64" cy="44" r="5"/><circle cx="80" cy="40" r="6"/><circle cx="96" cy="43" r="5"/></g><g fill="#F6C85F"><circle cx="64" cy="44" r="2"/><circle cx="80" cy="40" r="2.4"/><circle cx="96" cy="43" r="2"/></g><path d="M70 61h20l-3 11q-1 3-5 3H78q-4 0-5-3Z" fill="#CBF1F5" stroke="#71C9CE" stroke-width="2"/></g>`,
+  baker:`<g><path d="M48 60q3-18 20-16 17-2 20 16-20 10-40 0Z" fill="#E0A94E" stroke="#C68B32" stroke-width="2"/><path d="M57 57q3-8 9-6M72 57q4-9 10-5" stroke="#C68B32" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="translate(111 53) rotate(25)"><rect x="-3" y="-16" width="6" height="16" rx="3" fill="#A97E5C"/><path d="M-10 -2q10 20 20 0M-6 -2q6 20 12 0M0 -2v18" stroke="#A97E5C" stroke-width="1.8" fill="none"/></g></g>`,
+  video:`<g><g transform="translate(58 56) rotate(-12)"><rect x="-5" y="0" width="10" height="18" rx="2" fill="#A84A6A"/><path d="M-4 0L-3 -13H3L4 0Z" fill="#D96A8A"/><rect x="-6" y="16" width="12" height="6" rx="2" fill="#7A334D"/></g><g transform="translate(88 58)"><circle r="12" fill="#F3C9D5" stroke="#D96A8A" stroke-width="2"/><circle r="7.5" fill="#F2A0B8"/><path d="M-10-3 A12 12 0 0 1 10 4" stroke="#fff" stroke-width="2" fill="none" opacity=".65"/></g><g transform="translate(113 54) rotate(18)"><rect x="-2" y="-12" width="4" height="14" rx="2" fill="#C48AA8"/><path d="M-5 2q5 12 10 0Z" fill="#F3C9D5"/></g></g>`,
+  light:`<g><path d="M80 42L48 70H112Z" fill="#F6DC78" opacity=".55"/><g transform="translate(80 42)"><rect x="-11" y="-9" width="22" height="18" rx="6" fill="#F6DC78" stroke="#D9A93B" stroke-width="2"/><circle cy="2" r="5" fill="#fff"/><path d="M-12 -9L-18 -14M12 -9L18 -14" stroke="#E5B93F" stroke-width="2"/></g><path d="M80 60v12M72 73h16" stroke="#8C8C8C" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  retouch:`<g><g transform="translate(66 56)"><ellipse cy="6" rx="13" ry="10" fill="#A8C69C"/><circle cx="-12" cy="-5" r="5" fill="#8FB98A"/><circle cx="-4" cy="-12" r="5" fill="#8FB98A"/><circle cx="5" cy="-12" r="5" fill="#8FB98A"/><circle cx="13" cy="-5" r="5" fill="#8FB98A"/><circle cx="-4" cy="-2" r="1.4" fill="#3A4A3A"/><circle cx="5" cy="-2" r="1.4" fill="#3A4A3A"/><path d="M0 3q3 3 6 0" stroke="#3A4A3A" stroke-width="1.5" fill="none"/></g><g transform="translate(108 54) rotate(12)"><rect x="-2" y="-14" width="4" height="16" rx="2" fill="#A97E5C"/><path d="M-6 2q6 14 12 0Z" fill="#C6D8C6" stroke="#8FB98A" stroke-width="1.5"/></g></g>`
+}
 const AVATAR_IMG={base:'./images/portrait/base.jpg',photo:'./images/portrait/photo.jpg',coffee:'./images/portrait/coffee.jpg',baker:'./images/portrait/baker.jpg',florist:'./images/portrait/florist.jpg',design:'./images/portrait/design.jpg',video:'./images/portrait/video.jpg',retouch:'./images/portrait/retouch.jpg',light:'./images/portrait/light.jpg'}
 const AVATAR_LOOK_NAME={base:'原始形象',photo:'摄影师',coffee:'咖啡师',baker:'烘焙师',florist:'花艺师',design:'平面设计师',video:'化妆师',retouch:'宠物美容师',light:'灯光布景师'}
 const PRESET_AVATARS=[
@@ -1399,7 +1409,7 @@ function avatarSvg(){
     <path d="M153 187 q7 6 14 0" stroke="#B96A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
   </svg>`
 }
-function islandArtSvg(idx,glyph){
+function islandArtSvg(idx,id){
   const themes=[
     {land:'#C8DFC2',edge:'#EADFC0',tree:'#7FA98C',roof:'#C79F7A',house:'#F2E7D2'},
     {land:'#E3FDFD',edge:'#F2FDFD',tree:'#A6E3E9',roof:'#CBF1F5',house:'#FFFFFF'},
@@ -1421,8 +1431,8 @@ function islandArtSvg(idx,glyph){
     <ellipse cx="80" cy="92" rx="62" ry="18" fill="rgba(113,201,206,.12)"/>
     <path d="M18 68 C22 44 48 30 80 30 C112 30 140 46 143 68 C145 86 118 99 80 99 C42 99 15 86 18 68Z" fill="${t.edge}" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
     <path d="M24 64 C28 46 50 35 80 35 C110 35 134 47 137 65 C139 80 112 90 80 90 C48 90 21 80 24 64Z" fill="${t.land}"/>
-    ${deco[idx%deco.length]}
-    <text x="80" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="rgba(113,201,206,.32)">DAY ${idx+1}</text>
+    ${ISLAND_PROP_SVG[id]||deco[idx%deco.length]}
+    <text x="80" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="rgba(113,201,206,.32)">DAY ${idx+1}</text>
   </svg>`
 }
 function collageHtml(visited){
@@ -1431,7 +1441,7 @@ function collageHtml(visited){
   if(!list.length)return `<div class="island-world"><div class="island-empty"><b>群岛还等着你点亮</b><span>每体验一个职业，就会有一块新的岛屿浮现。</span></div></div>`
   return `<div class="island-world">${list.map((i,idx)=>{
     const [x,y]=slots[idx%slots.length]
-    return `<button class="island-art" data-action="unlock-island" data-id="${i.id}" style="left:${x}%;top:${y}%">${islandArtSvg(idx,i.glyph)}<span class="nm">${i.name}</span></button>`
+    return `<button class="island-art" data-action="unlock-island" data-id="${i.id}" style="left:${x}%;top:${y}%">${islandArtSvg(idx,i.id)}<span class="nm">${i.name}</span></button>`
   }).join('')}</div>`
 }
 function islandMapSvg(pos,visited){
@@ -2065,9 +2075,9 @@ function viewUnlock(){
   const visited=[...new Set(S.records.map(r=>r.islandId))]
   return `<div class="screen">
     <div class="hdr" id="unlockHead">${hdrDeco()}<div class="content">
-      <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(113,201,206,.7)">ISLAND MAP</p>
+      <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.22em;color:#fff">ISLAND MAP</p>
       <h1 style="margin:12px 0 0;font-size:27px;letter-spacing:-.6px">跳岛地图</h1>
-      <p style="margin:6px 0 0;font-size:12px;color:rgba(113,201,206,.85)">每尝试一个职业，就点亮一块岛屿碎片。</p>
+      <p style="margin:6px 0 0;font-size:12px;color:#fff">每尝试一个职业，就点亮一块岛屿碎片。</p>
       <div class="glass-strong" style="display:inline-block;margin-top:20px;padding:8px 16px;border-radius:99px;font-size:11px;font-weight:700;color:var(--deep)">慢慢拼出你的职业群岛</div>
     </div></div>
     <div class="pad overlap" style="margin-top:-26px">
