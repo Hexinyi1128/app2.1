@@ -996,7 +996,7 @@ Object.assign(EN_DICT,{
   '月':'Month','日':'Day','一':'Mon','二':'Tue','三':'Wed','四':'Thu','五':'Fri','六':'Sat','年':'Year',' 年':' years',' 月':' months'
 });
 Object.assign(EN_DICT,{'还有 ':'In ','，之后都可以改':', and you can change them later','评分':'Rating'});
-Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews','学历背景':'Education','工作背景':'Work background','关于 TA':'About','带教风格':'Mentoring style','以上信息来自店铺公开资料与历史体验者反馈。':'This information comes from public store data and past visitor feedback.','到店 ':'arrival ','到店':'Arrival','年经验':' years experience'});
+Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews','学历背景':'Education','工作背景':'Work background','关于 TA':'About','带教风格':'Mentoring style','以上信息来自店铺公开资料与历史体验者反馈。':'This information comes from public store data and past visitor feedback.','到店 ':'arrival ','到店':'Arrival','年经验':' years experience','不用急，跟着导师走。':'No rush, just follow the mentor.','不用急着做得好，先注意自己哪一刻注意力最集中。':'No rush to be good. First notice when you feel most focused.','今天的带练导师':'Today’s mentor','到店核销码':'Check-in code','待使用':'Unused','此刻感觉如何？':'How are you feeling?','随手记一下，等下写日记时用得上。':'Note it now; it will help when you write your journal.','预约成功，登岛已锁定。':'Booking confirmed. Your spot is locked.','去预约记录查看':'View bookings','已定位 ·':'Located ·','门店实景 · 已认证导师':'Store photo · Verified mentor','认证':'Verified','地图复位':'Reset map','请确认已为体验者提供本次服务。':'Please confirm this service has been provided.','核销码':'Code','武汉市':'Wuhan','武汉':'Wuhan','江夏区':'Jiangxia District','江夏':'Jiangxia'});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length)
 const EN_RULES=[
   [/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$2/$3/$1'],
@@ -1009,6 +1009,7 @@ const EN_RULES=[
   [/跳岛第\s*(\d+)\s*天/g,'Island Hop day $1'],
   [/已选\s*(\d+)\s*\/\s*3\s*个/g,'Selected $1/3'],
   [/(\d+)\s*条预约/g,(m,n)=>n==='1'?'1 booking':n+' bookings'],
+  [/余\s*(\d+)\s*位/g,'$1 spots left'],
   [/(\d+)\s*条评价/g,'$1 reviews'],
   [/(\d+)\s*条/g,'$1 entries'],
   [/1\s*小时\s*(\d+)\s*分/g,'1 hour $1 min'],
@@ -2043,18 +2044,19 @@ function viewMap(){
   ]
   const pois=[['咖啡街区',18,19],['花艺市集',60,25],['社区公园',59,45],['影棚',79,49],['地铁站',30,73],['百货',72,84]]
   const mapPt=(x,y)=>`left:${((x+18)/1.36).toFixed(2)}%;top:${((y+18)/1.36).toFixed(2)}%`
+  const mapLocLabel=S.lang==='en'?(translateText(S.location).replace(/[\u4e00-\u9fff]/g,'').split(' · ')[0].trim()||'Nearby'):S.location
   return `<div class="screen">
     <div class="map-head" id="mapHead">
       <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--primary)">NEARBY ISLANDS</p>
-      <h1 style="margin:8px 0 0;font-size:25px;letter-spacing:-.5px">附近的岛</h1>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 16px;border-radius:999px;background:var(--page);color:var(--primary)">${ICON.search}<input data-field="mapQuery" value="${esc(S.mapQuery)}" placeholder="当前位置 · ${S.geo.lat.toFixed(3)}°N ${S.geo.lng.toFixed(3)}°E" style="width:100%;border:0;background:transparent;outline:none;font-size:12px;color:var(--ink)"><button data-action="location" title="修改定位" style="display:grid;place-items:center;border:0;background:none;color:var(--primary)">${ICON.locate}</button></div>
+      <h1 style="margin:8px 0 0;font-size:25px;letter-spacing:-.5px">${S.lang==='en'?'Nearby islands':'附近的岛'}</h1>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 16px;border-radius:999px;background:var(--page);color:var(--primary)">${ICON.search}<input data-field="mapQuery" value="${esc(S.mapQuery)}" placeholder="${S.lang==='en'?'Current location':'当前位置'} · ${S.geo.lat.toFixed(3)}°N ${S.geo.lng.toFixed(3)}°E" style="width:100%;border:0;background:transparent;outline:none;font-size:12px;color:var(--ink)"><button data-action="location" title="修改定位" style="display:grid;place-items:center;border:0;background:none;color:var(--primary)">${ICON.locate}</button></div>
     </div>
     <div class="map-dark">
       <div class="map-canvas" id="mapCanvas">
         ${roads.map(s=>`<div class="map-road" style="${s}"></div>`).join('')}
         ${blocks.map(([l,t,w,h,r,cls])=>`<div class="map-building ${cls||''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;transform:rotate(${r}deg)"></div>`).join('')}
         ${pois.map(([label,x,y])=>`<div class="map-poi" style="left:${x}%;top:${y}%">· ${label}</div>`).join('')}
-        <div class="map-label" style="left:12%;top:14%">JING'AN · 静安</div>
+        <div class="map-label" style="left:12%;top:14%">${S.lang==='en'?"JING'AN":"JING'AN · 静安"}</div>
         <div class="map-label" style="right:10%;bottom:20%">WEST END</div>
         <div class="ping"></div>
         ${DATA.stores.map(st=>{
@@ -2067,10 +2069,10 @@ function viewMap(){
       <div class="map-ctrl">
         <button class="map-reset" data-action="map-reset" aria-label="地图复位" title="地图复位">${ICON.locate}</button>
       </div>
-      <div style="position:absolute;left:16px;bottom:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.88);font-size:10px;color:var(--deep);backdrop-filter:blur(8px)">已定位 · ${esc(S.location)}</div>
+      <div style="position:absolute;left:16px;bottom:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.88);font-size:10px;color:var(--deep);backdrop-filter:blur(8px)">${S.lang==='en'?('Located · '+esc(mapLocLabel)):('已定位 · '+esc(S.location))}</div>
     </div>
     <div class="pad stores-section" id="storesSection">
-      <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:16px">附近 ${DATA.stores.length} 座岛</h2><span style="font-size:11px;color:var(--muted)">按距离排序</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:16px">${S.lang==='en'?(DATA.stores.length+' nearby islands'):('附近 '+DATA.stores.length+' 座岛')}</h2><span style="font-size:11px;color:var(--muted)">${S.lang==='en'?'Sort by distance':'按距离排序'}</span></div>
       <div id="storeTrack" class="hide-scroll" style="display:flex;gap:12px;overflow-x:auto;margin:12px -4px 0;padding:0 4px 8px">
         ${DATA.stores.map(st=>{
           const i=findIsland(st.islandId)
@@ -2078,9 +2080,9 @@ function viewMap(){
             <div class="scene-card" style="height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 16px;border-radius:18px">
               ${sceneArt(i.id)}
               <p style="position:relative;z-index:2;margin:0;font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--deep)">${i.en}</p>
-              <div style="position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between"><p style="margin:0;font-size:10px;color:var(--deep)">门店实景 · 已认证导师</p>${ring(i.glyph,48,'','height:48px;width:48px;position:relative;z-index:2')}</div>
+              <div style="position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between"><p style="margin:0;font-size:10px;color:var(--deep)">${S.lang==='en'?'Store photo · Verified mentor':'门店实景 · 已认证导师'}</p>${ring(i.glyph,48,'','height:48px;width:48px;position:relative;z-index:2')}</div>
             </div>
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:12px"><div style="min-width:0;flex:1"><p style="margin:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${st.name}</p><p style="margin:4px 0 0;font-size:10px;color:var(--muted)">${st.distance} · ${st.duration} · 余${st.spots}位 · ${st.rating}分</p></div>${pill('认证','green')}</div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:12px"><div style="min-width:0;flex:1"><p style="margin:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${st.name}</p><p style="margin:4px 0 0;font-size:10px;color:var(--muted)">${S.lang==='en'?(st.distance+' · '+st.duration+' · '+st.spots+' spots left · '+st.rating+' rating'):(st.distance+' · '+st.duration+' · 余'+st.spots+'位 · '+st.rating+'分')}</p></div>${pill(S.lang==='en'?'Verified':'认证','green')}</div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><span style="font-size:15px;font-weight:800">¥${st.price}<span style="font-size:10px;font-weight:400;color:var(--muted)"> 起</span></span><button class="btn deep compact" data-action="open-detail-store" data-island="${st.islandId}" data-store="${st.id}" style="width:auto"><span>${S.lang==='en'?'View details':'了解详情'}</span><span class="arrow">${ICON.arrow}</span></button></div>
           </div>`
         }).join('')}
@@ -2179,7 +2181,7 @@ function viewStoreMap(){
     <div class="map-dark" style="height:calc(100vh - 12px)">
       <div class="map-canvas" id="mapCanvas" style="transform:translate(${S.storeMapPan.x}px,${S.storeMapPan.y}px)">
         ${roads.map(s=>`<div class="map-road" style="${s}"></div>`).join('')}
-        <div class="map-label" style="left:12%;top:14%">JING'AN · 静安</div>
+        <div class="map-label" style="left:12%;top:14%">${S.lang==='en'?"JING'AN":"JING'AN · 静安"}</div>
         <div class="ping"></div>
         <button class="photo-pin active" style="${mapPt(st.x,st.y)}" title="${st.name}"><span class="photo-ring"><img src="./images/${(PHOTOS[i.id]||PHOTOS.photo)[0]}" alt=""></span><span class="photo-tag">${esc(i.name)}</span></button>
       </div>
@@ -2261,14 +2263,14 @@ function viewAllReviews(){
 function viewVerify(){
   return `<div class="screen">
     <div class="hdr tight" style="padding-bottom:32px">${hdrDeco()}<div class="content">
-      ${backBar(pill('到店核销','glasspill'))}
+      ${backBar(pill(S.lang==='en'?'Check in':'到店核销','glasspill'))}
       <p style="margin:16px 0 0;font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.75)">VERIFY</p>
-      <h1 style="margin:8px 0 0;font-size:26px">确认核销</h1>
-      <p style="margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.85)">请确认已为体验者提供本次服务。</p>
+      <h1 style="margin:8px 0 0;font-size:26px">${S.lang==='en'?'Confirm check-in':'确认核销'}</h1>
+      <p style="margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.85)">${S.lang==='en'?'Please confirm this service has been provided.':'请确认已为体验者提供本次服务。'}</p>
     </div></div>
     <div class="pad" style="padding-top:20px">
       <div class="card" style="padding:20px;text-align:center">
-        <p style="margin:0;font-size:11px;color:var(--muted)">核销码</p>
+        <p style="margin:0;font-size:11px;color:var(--muted)">${S.lang==='en'?'Code':'核销码'}</p>
         <p style="margin:8px 0 0;font-size:14px;font-weight:700;word-break:break-all">${esc(S.pendingVerify||'')}</p>
         <div style="margin-top:20px">${btn('确认核销','confirm-verify','deep')}</div>
       </div>
@@ -2279,28 +2281,28 @@ function viewExperience(){
   const i=findIsland(S.selectedIslandId), lv=findLevel(S.levelId)
   return `<div class="screen">
     <div class="hdr" style="padding-bottom:64px">${hdrDeco()}<div class="content">
-      ${backBar(pill('导师带练中','glasspill'))}
-      <div style="display:flex;align-items:center;gap:8px;margin-top:16px"><span style="width:8px;height:8px;border-radius:50%;background:var(--okay);box-shadow:0 0 0 4px rgba(168,208,141,.35)"></span><span style="font-size:11px;font-weight:600;color:var(--deep)">待体验</span></div>
-      <h1 style="margin:12px 0 0;font-size:27px;letter-spacing:-.6px">登岛：${i.name}</h1>
-      <p style="margin:8px 0 0;font-size:12px;color:rgba(113,201,206,.85)">${lv.name} · ${lv.duration} · 不用急，跟着导师走。</p>
+      ${backBar(pill(S.lang==='en'?'Mentor-led':'导师带练中','glasspill'))}
+      <div style="display:flex;align-items:center;gap:8px;margin-top:16px"><span style="width:8px;height:8px;border-radius:50%;background:var(--okay);box-shadow:0 0 0 4px rgba(168,208,141,.35)"></span><span style="font-size:11px;font-weight:600;color:var(--deep)">${S.lang==='en'?'Upcoming':'待体验'}</span></div>
+      <h1 style="margin:12px 0 0;font-size:27px;letter-spacing:-.6px">${S.lang==='en'?('Visit: '+translateText(i.name)):('登岛：'+i.name)}</h1>
+      <p style="margin:8px 0 0;font-size:12px;color:rgba(113,201,206,.85)">${translateText(lv.name)} · ${lv.duration} · ${S.lang==='en'?'No rush, just follow the mentor.':'不用急，跟着导师走。'}</p>
     </div></div>
     <div class="pad overlap" style="margin-top:-28px">
       <div class="card" style="margin-top:16px;padding:20px;border:1px solid rgba(198,216,234,.6);background:rgba(234,241,248,.6);box-shadow:none">
         <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--primary)">MENTOR NOTE</p>
-        <p style="margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--deep)">“不用急着做得好，先注意自己哪一刻注意力最集中。”</p>
-        <p style="margin:8px 0 0;font-size:10px;color:var(--muted)">— 今天的带练导师</p>
+        <p style="margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--deep)">${S.lang==='en'?'“No rush to be good. First notice when you feel most focused.”':'“不用急着做得好，先注意自己哪一刻注意力最集中。”'}</p>
+        <p style="margin:8px 0 0;font-size:10px;color:var(--muted)">${S.lang==='en'?'— Today’s mentor':'— 今天的带练导师'}</p>
       </div>
       <div class="card" style="padding:20px;margin-top:16px;text-align:center">
         <p style="margin:0;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--primary)">VERIFY CODE</p>
-        <p style="margin:8px 0 0;font-size:13px;font-weight:700">到店核销码</p>
+        <p style="margin:8px 0 0;font-size:13px;font-weight:700">${S.lang==='en'?'Check-in code':'到店核销码'}</p>
         <div style="width:max-content;margin:16px auto;padding:12px;border:1px solid var(--line);border-radius:18px;background:#fff">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(verifyUrl())}" alt="到店核销二维码" style="width:168px;height:168px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(verifyUrl())}" alt="${S.lang==='en'?'Check-in QR code':'到店核销二维码'}" style="width:168px;height:168px;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
           <div style="display:none">${qrSvg(i.id+'-'+S.bookingDate.year+S.bookingDate.month+S.bookingDate.day)}</div>
         </div>
-        <div style="display:inline-block;padding:6px 14px;border-radius:99px;background:var(--mist);color:var(--deep);font-size:11px;font-weight:700">待使用</div>
+        <div style="display:inline-block;padding:6px 14px;border-radius:99px;background:var(--mist);color:var(--deep);font-size:11px;font-weight:700">${S.lang==='en'?'Unused':'待使用'}</div>
         <div style="margin-top:16px">${btn('核销二维码 · 写体验日记','verify-qr','deep')}</div>
       </div>
-      <div style="margin-top:24px"><h2 style="margin:0;font-size:16px">此刻感觉如何？</h2><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">随手记一下，等下写日记时用得上。</p>
+      <div style="margin-top:24px"><h2 style="margin:0;font-size:16px">${S.lang==='en'?'How are you feeling?':'此刻感觉如何？'}</h2><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${S.lang==='en'?'Note it now; it will help when you write your journal.':'随手记一下，等下写日记时用得上。'}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">${DATA.moods.map(([id,label])=>`<button data-action="mood" data-id="${id}" style="padding:14px;border-radius:18px;border:1px solid ${S.mood===id?'var(--deep)':'var(--line)'};background:${S.mood===id?'var(--deep)':'#fff'};color:${S.mood===id?'#fff':'var(--ink)'};font-size:12px;font-weight:600">${label}</button>`).join('')}</div>
       </div>
     </div>
@@ -2644,18 +2646,18 @@ function viewBookingSuccess(){
   return `<div class="screen">
     <div class="hdr" style="padding-bottom:56px">${hdrDeco()}<div class="content">
       <div style="display:flex;align-items:center;justify-content:space-between">${pill('BOOKING CONFIRMED','glasspill')}<div class="glass-strong" style="display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:var(--deep)">${ICON.check}</div></div>
-      <p style="margin:32px 0 0;font-size:11px;color:rgba(113,201,206,.85)">${bookingDate(b)} · ${i.name}</p>
-      <h1 style="margin:12px 0 0;font-size:28px;line-height:1.35;letter-spacing:-.8px">预约成功，登岛已锁定。</h1>
-      <p style="margin:12px 0 0;max-width:300px;font-size:12px;line-height:1.9;color:rgba(113,201,206,.85)">${lv.name} · ¥${levelPrice(b.islandId,b.levelId)} 已支付。准备好之后，就可以开始体验了。</p>
+      <p style="margin:32px 0 0;font-size:11px;color:rgba(113,201,206,.85)">${bookingDate(b)} · ${translateText(i.name)}</p>
+      <h1 style="margin:12px 0 0;font-size:28px;line-height:1.35;letter-spacing:-.8px">${S.lang==='en'?'Booking confirmed. Your spot is locked.':'预约成功，登岛已锁定。'}</h1>
+      <p style="margin:12px 0 0;max-width:300px;font-size:12px;line-height:1.9;color:rgba(113,201,206,.85)">${S.lang==='en'?(translateText(lv.name)+' · ¥'+levelPrice(b.islandId,b.levelId)+' paid. When you are ready, you can start the experience.'):(lv.name+' · ¥'+levelPrice(b.islandId,b.levelId)+' 已支付。准备好之后，就可以开始体验了。')}</p>
     </div></div>
     <div class="pad overlap" style="margin-top:-26px">
       <div class="card" style="padding:20px">
-        <div style="display:flex;align-items:center;gap:12px">${ring(i.glyph,48)}<div style="flex:1"><p style="margin:0;font-size:14px;font-weight:700">${i.name}</p><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${lv.name} · ${lv.duration} · ${bookingDate(b)}</p></div>${pill('已预约','green')}</div>
+        <div style="display:flex;align-items:center;gap:12px">${ring(i.glyph,48)}<div style="flex:1"><p style="margin:0;font-size:14px;font-weight:700">${translateText(i.name)}</p><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">${translateText(lv.name)} · ${lv.duration} · ${bookingDate(b)}</p></div>${pill('已预约','green')}</div>
       </div>
       <div style="display:grid;gap:12px;margin-top:20px">
         ${btn('开始体验','start-experience','deep')}
         <button data-action="nav" data-id="home" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--deep);font-size:12px;font-weight:600">返回首页</button>
-        <button data-action="nav-bookings" style="border:0;background:none;color:var(--primary);font-size:11px;font-weight:600">去预约记录查看 →</button>
+        <button data-action="nav-bookings" style="border:0;background:none;color:var(--primary);font-size:11px;font-weight:600">${S.lang==='en'?'View bookings':'去预约记录查看'} →</button>
       </div>
       ${footer()}
     </div>
