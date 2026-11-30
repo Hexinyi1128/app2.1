@@ -351,6 +351,10 @@ html[lang="en"] .reco-detail{font-size:10px;padding:7px 10px;top:1px;white-space
 html[lang="en"] .reco-more{font-size:10px;white-space:nowrap}
 html[lang="en"] .ring span{letter-spacing:.02em}
 html[lang="en"] .btn.compact{font-size:10px;padding:8px 10px;white-space:nowrap}
+html[lang="en"] .store-hero-copy h1{font-size:22px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+html[lang="en"] .store-hero-copy .sub{font-size:10px}
+html[lang="en"] .store-review p{overflow-wrap:anywhere}
+html[lang="en"] .scene-card{padding:16px}
 .hidden{display:none!important}
 .smallnote{font-size:10px;color:var(--muted);line-height:1.7}
 .stars{color:#E7A33C;letter-spacing:1px;white-space:nowrap;line-height:1}
@@ -992,6 +996,7 @@ Object.assign(EN_DICT,{
   '月':'Month','日':'Day','一':'Mon','二':'Tue','三':'Wed','四':'Thu','五':'Fri','六':'Sat','年':'Year',' 年':' years',' 月':' months'
 });
 Object.assign(EN_DICT,{'还有 ':'In ','，之后都可以改':', and you can change them later','评分':'Rating'});
+Object.assign(EN_DICT,{'店铺信息':'Shop info','带教人信息':'Mentor info','预约日期':'Booking date','了解店铺信息':'Shop details','距离':'Distance','时长':'Duration','到店时间':'Arrival','导师带练':'Mentor-led','真实任务':'Real task','选择登岛方式':'Choose your visit type','随时可以换一档':'Change anytime','选择带你登岛的人':'Choose your mentor','已选择':'Selected','这个筛选下暂时没有别的岛。':'No other islands match this filter.','登岛不是承诺，只是一段真实的时间。':'A visit is not a promise, just real time spent.','人已登岛':'visitors','查看全部评价':'See all reviews','点击查看职业背景':'Tap to view role background','距你 ':'You are ','距你':'You are ','门店实景以现场为准':'Photos show the actual venue','在地图中查看位置':'View on map','店铺评价':'Store reviews','条评价':'reviews','评价':'Reviews'});
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length)
 const EN_RULES=[
   [/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,'$2/$3/$1'],
@@ -2091,7 +2096,7 @@ function viewDetail(){
   const st=findStore(S.storeId)||DATA.stores.find(x=>x.islandId===i.id)||DATA.stores[0]
   const bd=S.bookingDate
   const feed=DATA.islands.filter(x=>x.id!==i.id)
-  const sections=[['shopInfo','店铺信息'],['levels','登岛方式'],['bookingDate','预约日期'],['mentorInfo','带教人信息']]
+  const sections=[['shopInfo',S.lang==='en'?'Shop info':'店铺信息'],['levels',S.lang==='en'?'Visit type':'登岛方式'],['bookingDate',S.lang==='en'?'Booking date':'预约日期'],['mentorInfo',S.lang==='en'?'Mentor info':'带教人信息']]
   return `<div class="screen" style="padding-bottom:120px">
     <div class="pad" style="padding-top:calc(env(safe-area-inset-top,0px) + 12px)">
       ${backBar(pill('第 46 天','glasspill'))}
@@ -2104,25 +2109,25 @@ function viewDetail(){
           <div class="glass-strong" style="position:absolute;right:-40px;top:-48px;width:160px;height:160px;border-radius:50%;z-index:2"></div>
           <div class="glass" style="position:absolute;right:64px;top:80px;width:96px;height:40px;border-radius:99px;z-index:2"></div>
           <div style="position:relative;z-index:3">${pill(i.hot,'glasspill')}</div>
-          ${ring(i.glyph,88,'glass','position:absolute;right:24px;top:40px;z-index:3')}
+          ${ring(i.glyph,72,'glass','position:absolute;right:24px;top:48px;z-index:3')}
           <p style="position:absolute;left:20px;bottom:20px;margin:0;font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--deep);z-index:3">${i.en}</p>
         </div>
         <div style="padding:16px 20px 0">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
             <h2 style="margin:0;font-size:23px;letter-spacing:-.5px">${i.name}</h2>
-            <button class="btn deep compact" data-action="open-store-info" style="width:auto;flex:none"><span>了解店铺信息</span><span class="arrow">${ICON.arrow}</span></button>
+            <button class="btn deep compact" data-action="open-store-info" style="width:auto;flex:none"><span>${S.lang==='en'?'Shop details':'了解店铺信息'}</span><span class="arrow">${ICON.arrow}</span></button>
           </div>
         </div>
         <div style="padding:10px 20px 20px">
           <p style="margin:0;font-size:12px;line-height:1.8;color:var(--muted)">${i.summary}</p>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;padding:14px 0;border-radius:18px;background:var(--page);text-align:center">
-            <div><span style="color:var(--primary)">${ICON.pin}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${i.distance}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">距离</p></div>
-            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.clock}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${lv.duration}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">时长</p></div>
-            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.calendar}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${arrivalTime(st.id)}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">到店时间</p></div>
-            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.spark}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">导师带练</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">真实任务</p></div>
+            <div><span style="color:var(--primary)">${ICON.pin}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${i.distance}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">${S.lang==='en'?'Distance':'距离'}</p></div>
+            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.clock}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${lv.duration}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">${S.lang==='en'?'Duration':'时长'}</p></div>
+            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.calendar}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${arrivalTime(st.id)}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">${S.lang==='en'?'Arrival':'到店时间'}</p></div>
+            <div style="border-left:1px solid var(--line)"><span style="color:var(--primary)">${ICON.spark}</span><p style="margin:6px 0 0;font-size:11px;font-weight:700">${S.lang==='en'?'Mentor-led':'导师带练'}</p><p style="margin:2px 0 0;font-size:9px;color:var(--muted)">${S.lang==='en'?'Real task':'真实任务'}</p></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px">
-            <div><p style="margin:0;font-size:10px;color:var(--muted)">${i.explorers} 人已登岛 · 余 ${i.spots} 位</p><p style="margin:2px 0 0;font-size:19px;font-weight:800">¥${levelPrice(i.id,'taste')}<span style="font-size:11px;font-weight:400;color:var(--muted)"> 起</span></p></div>
+            <div><p style="margin:0;font-size:10px;color:var(--muted)">${S.lang==='en'?(i.explorers.toLocaleString('en-US')+' explorers · '+i.spots+' spots left'):(i.explorers+' 人已登岛 · 余 '+i.spots+' 位')}</p><p style="margin:2px 0 0;font-size:19px;font-weight:800">¥${levelPrice(i.id,'taste')}<span style="font-size:11px;font-weight:400;color:var(--muted)"> 起</span></p></div>
           </div>
         </div>
       </div>
@@ -2151,7 +2156,7 @@ function viewDetail(){
       <p style="text-align:center;font-size:10px;color:var(--muted);margin-top:24px">登岛不是承诺，只是一段真实的时间。</p>
     </div>
     <div class="book-action-bar" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;border-top:1px solid var(--line);background:rgba(255,255,255,.95);backdrop-filter:blur(10px)">
-      <div style="flex:none"><p style="margin:0;font-size:10px;color:var(--muted)">${bd.year}年${bd.month}月${bd.day}日 · ${lv.duration}</p><p style="margin:2px 0 0;font-size:19px;font-weight:800;line-height:1.1">¥${levelPrice(i.id,lv.id)}</p></div>
+      <div style="flex:none"><p style="margin:0;font-size:10px;color:var(--muted)">${S.lang==='en'?(bd.month+'/'+bd.day+'/'+bd.year):(bd.year+'年'+bd.month+'月'+bd.day+'日')} · ${lv.duration}</p><p style="margin:2px 0 0;font-size:19px;font-weight:800;line-height:1.1">¥${levelPrice(i.id,lv.id)}</p></div>
       ${btn('确认预约 · 登岛','book')}
     </div>
   </div>`
