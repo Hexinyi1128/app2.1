@@ -25,6 +25,7 @@ button{color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
 
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:8px;background:#E3FDFD}
 #splash .splash-frame{position:relative;width:100%;height:100%;overflow:hidden;border-radius:28px;background:linear-gradient(150deg,#A6E3E9,#71C9CE);box-shadow:0 24px 60px rgba(34,84,90,.2);transition:opacity .35s ease,transform .35s ease}
+@media(min-width:640px){#splash{padding:20px}#splash .splash-frame{width:min(375px,100%);height:calc(100vh - 40px);height:calc(100dvh - 40px);border-radius:30px;box-shadow:0 24px 60px rgba(34,84,90,.16)}}
 #splash.out .splash-frame{opacity:0;transform:scale(1.04);pointer-events:none}
 #splash svg{width:100%;height:100%;display:block}
 #splash .stitle{position:absolute;top:18%;left:0;right:0;text-align:center;color:#fff;opacity:0;animation:fadeUp .7s .25s ease-out forwards}
@@ -425,6 +426,9 @@ html[lang="en"] .scene-card{padding:16px}
 .rv-action{display:inline-flex;align-items:center;gap:4px;padding:6px 2px;border:0;background:none;color:var(--muted);font-size:10px}
 .rv-action.on{color:#B05D56}
 .rv-action svg{width:14px;height:14px}
+#app [style*="font-size:8px"]:not([class*="amap"]),#app [style*="font-size:9px"]:not([class*="amap"]),#app [style*="font-size:10px"]:not([class*="amap"]),#app [style*="font-size: 8px"]:not([class*="amap"]),#app [style*="font-size: 9px"]:not([class*="amap"]),#app [style*="font-size: 10px"]:not([class*="amap"]){font-size:11px!important}
+#app .hdr-eyebrow,#app .srch-label,#app .mini-sub,#app .reco-eyebrow,#app .look-name,#app .login-divider,#app .store-hero-copy .eyebrow,#app .tab-label,#app .plus-label,#app .unlock-node small,#app .island-art .nm,#app .island-pin .day,#app .island-pin .nm,#app .map-fallback span,#app .map-credit,#app .map-compass,#app .map-demo-note,#app .map-poi,#app .map-label,#app .section-mini .s,#app .photo-tag,#app .date-week,#app .lang-pill,#app .smallnote,#app .rv-chip,#app .rv-tab small,#app .rv-date,#app .rv-tags span,#app .rv-foot,#app .rv-dist-row,#app .rv-honest,#app .rv-honest button,#app .rv-like,#app .rv-action,#app .lightbox-tip{font-size:11px!important}
+html[lang="en"] .tab-label,html[lang="en"] .hdr-eyebrow,html[lang="en"] .island-art .nm,html[lang="en"] .login-tab,html[lang="en"] .store-hero-copy .sub,html[lang="en"] .reco-detail,html[lang="en"] .reco-more,html[lang="en"] .btn.compact{font-size:11px!important}
 </style>
 </head>
 <body>
@@ -2173,7 +2177,7 @@ function viewHome(){
             </div>`
           }).join('')}</div>
           ${feedbackRow}
-          <button data-action="nav-bookings" style="display:block;margin:12px auto 0;border:0;background:none;color:var(--primary);font-size:10px;font-weight:700">${S.lang==='en'?'View my bookings':'查看我的预约'} →</button>
+          <button data-action="nav-bookings" style="display:block;margin:12px auto 0;border:0;background:none;color:#fff;font-size:10px;font-weight:700">${S.lang==='en'?'View my bookings':'查看我的预约'} →</button>
         </div>`
       })()}
       <div class="card" style="padding:20px">
