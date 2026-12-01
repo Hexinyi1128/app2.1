@@ -28,6 +28,21 @@ jobs:
           cp -r images/. site/images/
           touch site/.nojekyll
 
+      - name: Write AMap runtime config
+        env:
+          AMAP_WEB_KEY: ${{ secrets.AMAP_WEB_KEY }}
+          AMAP_SERVICE_HOST: ${{ secrets.AMAP_SERVICE_HOST }}
+        run: |
+          node - <<'NODE'
+          const fs = require('fs')
+          const config = {
+            mode: 'proxy',
+            key: process.env.AMAP_WEB_KEY || '',
+            serviceHost: process.env.AMAP_SERVICE_HOST || ''
+          }
+          fs.writeFileSync('site/amap.config.js', `window.AMAP_RUNTIME_CONFIG = ${JSON.stringify(config)};\n`)
+          NODE
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
